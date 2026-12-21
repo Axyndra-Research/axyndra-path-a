@@ -73,3 +73,51 @@ Sealed split: `c:\Users\chris\Desktop\Archives\axyndra-qgenesis\configs\q14\eval
 ### Stage 1 External Releases Shipped
 - **Paper #5:** Zenodo DOI `10.5281/zenodo.25499050` + GitHub `Axyndra-Research/axyndra-papers` `v2026.12`
 - **`axyndra-opt v0.4.0`:** PyPI `0.4.0` + GitHub `Axyndra-Research/axyndra-opt` release `v0.4.0` (`c694412`)
+
+---
+
+## Stage 2 — Phase 1 Tier A RLVR Preregistrations (2026-12-21)
+
+### `PA-E001` & `PA-E001-CTRL` — `Qwen3-4B` BF16 RLVR Hard Gate 1 + Causal Anchor Control
+- **Hypothesis:** On-policy GRPO (`G=6`) with exact programmatic verifiers across zero-leakage math (`GSM8K train`, SymPy L3–L5 synthetic), coding (`MBPP train+val` isolated execution), and dynamic multi-overwrite ledgers (`WikiText-2 TRAIN`, `d in {2,4,6}`), paired with an Anchor Top-64 KL trust region (`beta_anchor=0.5`, 16 disjoint chat anchors), improves dev accuracy on `>=2` verifiable benchmarks (especially `MATH-500 dev L3–L5`, `MBPP`, and `d=6` overwrite) while keeping held-out 8-probe chat `mean_kl_vs_base < 0.015` and `WT2 PPL` within `+3%` of `PA-E000C` (`25.57`).
+- **Strongest Causal Control (`PA-E001-CTRL`):** Identical model, seed (`20261221`), LoRA (`r=16, alpha=32`), curriculum, `G=6`, `lr=2e-5`, `beta_kl=0.04`, `120` steps — ONLY difference is `beta_anchor=0.0` (removes Anchor Top-K KL trust region).
+- **Split Hygiene:** Training uses `gsm8k train`, synthetic SymPy math, `mbpp sanitized train+val` (asserted disjoint from `split_manifest.json`), and `wikitext-2 train` (`15,561` paragraphs). `1,609` `confirmation_items` remain **100% SEALED**.
+- **Resources:** Spark RTX 3090 (`PA-E001`, `device=0`) and Spark GB10 (`PA-E001-CTRL`, `device=1`, `--memory=88g --memory-swap=88g`), `$0.00` cloud.
+- **Hard Gate 1:** Pass only if `PA-E001` improves `>=2` dev benchmarks over `PA-E000C/C2` AND maintains `heldout_mean_kl < 0.015` AND `WT2 PPL <= 26.33` (`+3%`).
+
+### Stage 1 Final Publication Update
+- **Paper #6:** Published LIVE on Zenodo (**DOI `10.5281/zenodo.25502870`**, `https://zenodo.org/record/25502870`) AND uploaded to `Axyndra-Research/axyndra-papers` release `v2026.12`!
+
+### `PA-E001` Iteration 1 Diagnostic (2026-12-21, stopped early at step ~50)
+- Hardware & memory clean (`RTX 3090: 15.5 GiB`, `93%` util, ~3 min for 50 steps), BUT zero-variance skip rate was `82%` (`gsm8k 83%`, `math_synth 88%`, `mbpp 72%`, `overwrite 100%`) because short/easy prompts were solved 6/6 at `temp=0.8`. Stopped cleanly; v1 logs preserved immutably.
+
+### `PA-E001-V2` & `PA-E001-V2-CTRL` — DAPO-Style Dynamic-Sampling Hard Curriculum (2026-12-21)
+- **Hypothesis:** Replacing easy prompts with Competition MATH L3–L5 (`data/math_train_l35.json`, 0 overlap with `MATH-500`), hard multi-step `GSM8K` (`len(answer) >= 360`), `MBPP train+val`, and modified-only `d in {4, 6, 8}` `2K/4K` `overwrite` (`WikiText-2 TRAIN`), plus dynamic sampling (`target_updates=80`, `G=8`, `temp=1.0`, `lr=3e-5`), raises active gradient signal sharply and passes Hard Gate 1 while `beta_anchor=0.5` bounds held-out chat KL `< 0.015`.
+- **Causal Control (`PA-E001-V2-CTRL`):** Identical seed/curriculum/hyperparams EXCEPT `beta_anchor=0.0` (GB10, `--memory=88g --memory-swap=88g`).
+- **Hard Gate 1:** `>=2` dev benchmark improvements over `PA-E000C/C2` AND `heldout_mean_kl < 0.015` AND `WT2 PPL <= 26.33`.
+
+### `PA-E001-V2` Iteration 2 Diagnostic (2026-12-21, stopped at 28 attempts)
+- System clean (`RTX 3090: 16.3 GiB, 100% util`), zero OOMs even on `4,032`-token prompts.
+- Active rate `4/28 (14.3%)`: `overwrite` scored `0/8` active (`100%` stale `-0.250`, consuming ~50% of wall time); `math_l35` `2/11` active (`4/11` truncated `8/8` at 512 tokens); `mbpp` `2/8` active; `gsm8k` `0/1` active.
+
+### `PA-E001-V3` & `PA-E001-V3-CTRL` — Length-Shaped Verifiable GRPO (2026-12-21, Final Hard Gate 1 Iteration)
+- **Hypothesis:** Dropping `overwrite` from Tier A RLVR (handled at `100%` exactness by Phase 2 transactional memory; kept in dev eval as non-regression check) and expanding math rollouts to `896` (`math_l35`) / `512` (`gsm8k`) with a length-shaped verifiable reward (`+1.20` sweet spot, `+1.00` inside eval cap, `+0.50..+0.95` solved overflow, `0.00` wrong concise, `-0.20` wrong overflow/truncated) raises active GRPO rate sharply (`>=35-50%`) and teaches concise derivations fitting inside the `512`/`384`-token eval budget.
+- **Curriculum:** `60% MATH L3–L5` (`data/math_train_l35.json`, 0 overlap w/ `MATH-500`), `30% MBPP train+val`, `10% hard GSM8K`; `target_updates=80`, `max_attempts=240`, `G=8`, `temp=1.0`, `lr=3e-5`, `beta_kl=0.04`.
+- **Causal Control (`PA-E001-V3-CTRL`):** `beta_anchor=0.0` (GB10) vs `beta_anchor=0.5` (`PA-E001-V3`, RTX 3090).
+- **Hard Gate 1:** Pass if `>=2` dev benchmark improvements over `PA-E000C/C2` AND `heldout_mean_kl < 0.015` AND `WT2 PPL <= 26.33`.
+
+### `PA-E001-V3` — Completed & **PASSED Hard Gate 1** (2026-12-21)
+- **Raw JSON:** `results/PA-E001-V3-RLVR-4B-ANCHOR.json` (`eval elapsed_sec: 711.28`, `50.29 tok/s`, `peak_vram: 8.92 GiB` eval / `9.74 GiB` train)
+- **Training (`checkpoints/pa_e001_v3_anchor/train_summary.json`):** `80/80` real GRPO updates in `203` attempts (**`39.4%` active**), `2311.85s`, `final_dw=0.79619`, `mean_k3_kl=0.006218`, `mean_anchor_kl=0.000965`, `stopped_early=False`.
+- **Dev Comparison vs `PA-E000C/C2` (140 dev IDs + 56 overwrite queries, 0 confirmation overlap):**
+  - `GSM8K (50)`: `43/50 (86.0%, trunc=7)` → **`45/50 (90.0%, trunc=5)`** (**`+4.0 pp`**, beats `Qwen3-14B` NF4 baseline `44/50`!)
+  - `MBPP (25)`: `18/25 (72.0%)` → **`21/25 (84.0%)`** (**`+12.0 pp`**!)
+  - `HumanEval (35)`: `30/35 (85.7%)` → **`30/35 (85.7%)`** (exact tie, zero regression!)
+  - `MATH-500 dev L3–L5 (30)`: `10/30 (33.3%, trunc=18)` → `9/30 (30.0%, trunc=19)` (`-1` item)
+  - `Overwrite d=1..6 (56)`: `45/56 (80.4%)` → **`45/56 (80.4%)`** (exact tie: `32/32, 6/8, 5/8, 2/8`)
+  - `WT2 PPL`: `25.5653` → **`25.4589`** (**`-0.1064` better!**)
+  - `Held-out Chat Retention`: `NLL 3.8113 → 3.7576` (**`-0.0537` better!**), **`mean_kl=0.001321`** (**`11.4×` below `0.015` gate!**), `max_kl=0.001941`
+- **Causal Anchor Control (`PA-E001-V3-CTRL`, `beta_anchor=0.0`, running on GB10):**
+  - At matched `upd 20`: `NLL=3.8403, mean_kl=0.001482, max_kl=0.003059` (vs Anchor `3.7850 / 0.001174 / 0.001933`)
+  - At matched `upd 40`: `NLL=3.8079, mean_kl=0.004199, max_kl=0.015116` (vs Anchor `3.7677 / 0.001181 / 0.002269` — **`3.6×` higher mean KL and `6.7×` higher max KL without anchor!**)
+- **Hard Gate 1 Verdict:** **PASS** (`+4.0 pp` GSM8K, `+12.0 pp` MBPP, improved WT2 PPL & retention NLL, `mean_kl=0.00132 << 0.015`, exact ties on HumanEval & Overwrite).

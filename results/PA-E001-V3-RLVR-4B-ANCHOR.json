@@ -1,0 +1,96 @@
+{
+  "run_id": "PA-E001-V3-RLVR-4B-ANCHOR",
+  "timestamp_utc": "2026-12-21T20:36:48Z",
+  "model": "Qwen/Qwen3-4B",
+  "ckpt": "/work/checkpoints/pa_e001_v3_anchor/lora_final.pt",
+  "ckpt_meta": {
+    "run_id": "PA-E001-V3-RLVR-4B-ANCHOR",
+    "model": "Qwen/Qwen3-4B",
+    "n_updated": 80,
+    "n_skipped": 123,
+    "n_attempts": 203,
+    "delta_w_frob": 0.7961907306403795,
+    "stopped_early": false,
+    "stop_reason": "",
+    "config": {
+      "target_updates": 80,
+      "max_attempts": 240,
+      "group_size": 8,
+      "lr": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "beta_kl": 0.04,
+      "beta_anchor": 0.5,
+      "n_anchors_per_step": 2,
+      "anchor_topk": 64,
+      "max_grad_norm": 1.0,
+      "eval_every_updates": 20,
+      "max_heldout_kl": 0.03,
+      "seed": 20261221,
+      "p_math_l35": 0.6,
+      "p_mbpp": 0.3,
+      "p_overwrite": 0.0,
+      "p_gsm8k": 0.1
+    }
+  },
+  "delta_w_frob": 0.79619,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "total_gib": 23.559,
+    "compute_cap": "8.6",
+    "cuda_visible_devices": null
+  },
+  "vram": {
+    "alloc_gib": 7.6234,
+    "peak_alloc_gib": 8.9206,
+    "reserved_gib": 9.5605
+  },
+  "elapsed_sec": 711.28,
+  "decode_tok_s_avg": 50.29,
+  "retention": {
+    "mean_nll": 3.75763,
+    "mean_kl_vs_base": 0.001321,
+    "max_kl_vs_base": 0.001941
+  },
+  "wikitext2_ppl": 25.4589,
+  "gsm8k": {
+    "ok": 45,
+    "n": 50,
+    "acc": 0.9,
+    "trunc": 5
+  },
+  "math500_dev": {
+    "ok": 9,
+    "n": 30,
+    "acc": 0.3,
+    "trunc": 19
+  },
+  "mbpp": {
+    "ok": 21,
+    "n": 25,
+    "acc": 0.84
+  },
+  "humaneval": {
+    "ok": 30,
+    "n": 35,
+    "acc": 0.8571
+  },
+  "overwrite_ledger": {
+    "lead4_ok": 45,
+    "strict_ok": 45,
+    "n": 56,
+    "acc": 0.8036,
+    "by_depth": {
+      "1": "32/32 (1.000)",
+      "2": "6/8 (0.750)",
+      "4": "5/8 (0.625)",
+      "6": "2/8 (0.250)"
+    },
+    "stale_intrusion_on_modified": "11/24",
+    "bleed_on_unaffected": "0/24"
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}
