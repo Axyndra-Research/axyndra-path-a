@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axyndra-path-a"
+version = "0.1.0"
+description = "Axyndra Path A: Unified Consumer-Hardware LLM (RLVR Tier A + Verified Tier B Runtime)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.12", "torch>=2.2"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["path_a*"]

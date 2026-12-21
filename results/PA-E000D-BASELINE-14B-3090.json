@@ -1,0 +1,57 @@
+{
+  "run_id": "PA-E000D-BASELINE-14B-3090",
+  "timestamp_utc": "2026-12-21T17:20:29Z",
+  "model": "Qwen/Qwen3-14B",
+  "load_4bit": true,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "total_gib": 23.559,
+    "compute_cap": "8.6",
+    "cuda_visible_devices": null
+  },
+  "vram": {
+    "alloc_gib": 9.2939,
+    "peak_alloc_gib": 10.5372,
+    "reserved_gib": 10.8223
+  },
+  "elapsed_sec": 659.44,
+  "decode_tok_s_avg": 54.7,
+  "retention": {
+    "mean_nll": 2.8771,
+    "mean_kl_vs_base": 0.0,
+    "max_kl_vs_base": 0.0
+  },
+  "wikitext2_ppl": 16.0618,
+  "gsm8k": {
+    "ok": 44,
+    "n": 50,
+    "acc": 0.88,
+    "trunc": 5
+  },
+  "math500_dev": {
+    "ok": 11,
+    "n": 30,
+    "acc": 0.3667,
+    "trunc": 18
+  },
+  "mbpp": {
+    "ok": 23,
+    "n": 25,
+    "acc": 0.92
+  },
+  "humaneval": {
+    "ok": 33,
+    "n": 35,
+    "acc": 0.9429
+  },
+  "overwrite_ledger": {
+    "ok": 8,
+    "n": 8,
+    "acc": 1.0,
+    "by_depth": {
+      "1": "8/8 (1.000)"
+    }
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}

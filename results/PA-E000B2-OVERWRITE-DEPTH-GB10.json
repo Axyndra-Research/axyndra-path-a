@@ -1,0 +1,3846 @@
+{
+  "run_id": "PA-E000B2-OVERWRITE-DEPTH-GB10",
+  "timestamp_utc": "2026-12-21T19:26:29Z",
+  "elapsed_sec": 1282.51,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GB10",
+    "total_gib": 121.688,
+    "compute_cap": "12.1",
+    "cuda_visible_devices": null
+  },
+  "gdn_clone_verification": {
+    "skipped": true,
+    "reference_run": "PA-E000B-GDN-CLONE-AND-OVERWRITE-GB10"
+  },
+  "overwrite_stress": {
+    "n_prompts": 24,
+    "n_queries": 84,
+    "exact_ctrl": "84/84",
+    "stale_ctrl": "48/84",
+    "summary": {
+      "bf16_kv_outer": {
+        "overall_acc": 0.619,
+        "overall": "52/84",
+        "by_depth": {
+          "1": "39/48 (0.812)",
+          "2": "8/12 (0.667)",
+          "4": "3/12 (0.250)",
+          "6": "2/12 (0.167)"
+        },
+        "by_len": {
+          "16384": "18/28 (0.643)",
+          "4096": "17/28 (0.607)",
+          "8192": "17/28 (0.607)"
+        },
+        "stale_intrusion_on_modified": "9/36",
+        "bleed_on_unaffected": "0/36",
+        "kl_median": 0.0,
+        "kl_mean": 0.0
+      },
+      "fp8_kv_outer": {
+        "overall_acc": 0.6429,
+        "overall": "54/84",
+        "by_depth": {
+          "1": "39/48 (0.812)",
+          "2": "9/12 (0.750)",
+          "4": "4/12 (0.333)",
+          "6": "2/12 (0.167)"
+        },
+        "by_len": {
+          "16384": "20/28 (0.714)",
+          "4096": "14/28 (0.500)",
+          "8192": "20/28 (0.714)"
+        },
+        "stale_intrusion_on_modified": "14/36",
+        "bleed_on_unaffected": "1/36",
+        "kl_median": 0.00684,
+        "kl_mean": 0.06533
+      },
+      "c3_p99_w128": {
+        "overall_acc": 0.6429,
+        "overall": "54/84",
+        "by_depth": {
+          "1": "39/48 (0.812)",
+          "2": "8/12 (0.667)",
+          "4": "6/12 (0.500)",
+          "6": "1/12 (0.083)"
+        },
+        "by_len": {
+          "16384": "20/28 (0.714)",
+          "4096": "17/28 (0.607)",
+          "8192": "17/28 (0.607)"
+        },
+        "stale_intrusion_on_modified": "9/36",
+        "bleed_on_unaffected": "2/36",
+        "kl_median": 0.01174,
+        "kl_mean": 0.09233
+      },
+      "c3_p99_w256": {
+        "overall_acc": 0.7738,
+        "overall": "65/84",
+        "by_depth": {
+          "1": "45/48 (0.938)",
+          "2": "11/12 (0.917)",
+          "4": "7/12 (0.583)",
+          "6": "2/12 (0.167)"
+        },
+        "by_len": {
+          "16384": "20/28 (0.714)",
+          "4096": "23/28 (0.821)",
+          "8192": "22/28 (0.786)"
+        },
+        "stale_intrusion_on_modified": "12/36",
+        "bleed_on_unaffected": "2/36",
+        "kl_median": 0.02404,
+        "kl_mean": 0.22164
+      }
+    },
+    "records": [
+      {
+        "prompt_id": "sw_4096_00",
+        "family": "single_write",
+        "len": 4096,
+        "actual_toks": 3496,
+        "arms": {
+          "bf16_kv_outer": {
+            "sw_4096_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5294\n\nQuestion:",
+              "gold": "5294",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "sw_4096_0_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6365\n\nExplanation:",
+              "gold": "6365",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "sw_4096_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5294\n\nQuestion:",
+              "gold": "5294",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.01111
+            },
+            "sw_4096_0_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6365\n\nQuestion:",
+              "gold": "6365",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.04208
+            }
+          },
+          "c3_p99_w128": {
+            "sw_4096_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5294\n\nQuestion:",
+              "gold": "5294",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00687
+            },
+            "sw_4096_0_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6365\n\nQuestion:",
+              "gold": "6365",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.01865
+            }
+          },
+          "c3_p99_w256": {
+            "sw_4096_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5294\n\nQuestion:",
+              "gold": "5294",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00919
+            },
+            "sw_4096_0_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6365\n\nQuestion:",
+              "gold": "6365",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.03711
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "sw_4096_01",
+        "family": "single_write",
+        "len": 4096,
+        "actual_toks": 3563,
+        "arms": {
+          "bf16_kv_outer": {
+            "sw_4096_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8056\n\nQuestion:",
+              "gold": "8056",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "sw_4096_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6434\n\nQuestion:",
+              "gold": "6434",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "sw_4096_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8056\n\nQuestion:",
+              "gold": "8056",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00192
+            },
+            "sw_4096_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6434\n\nQuestion:",
+              "gold": "6434",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00681
+            }
+          },
+          "c3_p99_w128": {
+            "sw_4096_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8056.\nI",
+              "gold": "8056",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00523
+            },
+            "sw_4096_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6434\n\nQuestion:",
+              "gold": "6434",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0049
+            }
+          },
+          "c3_p99_w256": {
+            "sw_4096_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8056\n\nQuestion:",
+              "gold": "8056",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00248
+            },
+            "sw_4096_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6434\n\nQuestion:",
+              "gold": "6434",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.01466
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d2_4096_00",
+        "family": "multi_overwrite_d2",
+        "len": 4096,
+        "actual_toks": 3896,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d2_4096_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5867\n\nQuestion:",
+              "gold": "5867",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_4096_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3933\n\nExplanation:",
+              "gold": "3933",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_4096_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2498\n\nQuestion:",
+              "gold": "2498",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_4096_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6920\n\nReasoning",
+              "gold": "6920",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d2_4096_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5867\n\nREASON",
+              "gold": "5867",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.30077
+            },
+            "ow_d2_4096_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "3933What is",
+              "gold": "3933",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.07052
+            },
+            "ow_d2_4096_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2498\n\nQuestion:",
+              "gold": "2498",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0139
+            },
+            "ow_d2_4096_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6920\n\nQuestion:",
+              "gold": "6920",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.06034
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d2_4096_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5867\n\nQuestion:",
+              "gold": "5867",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.57382
+            },
+            "ow_d2_4096_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3933\n\nReasoning",
+              "gold": "3933",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.04086
+            },
+            "ow_d2_4096_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2498\n\nThe question",
+              "gold": "2498",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.04926
+            },
+            "ow_d2_4096_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6920\n\nQuestion:",
+              "gold": "6920",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0012
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d2_4096_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5867\n\nLet me",
+              "gold": "5867",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 1.43094
+            },
+            "ow_d2_4096_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3933\n\nQuestion:",
+              "gold": "3933",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.09317
+            },
+            "ow_d2_4096_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2498\n\nQuestion:",
+              "gold": "2498",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.07277
+            },
+            "ow_d2_4096_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6920\n\nQuestion:",
+              "gold": "6920",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00289
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d2_4096_01",
+        "family": "multi_overwrite_d2",
+        "len": 4096,
+        "actual_toks": 3749,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d2_4096_1_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "9995What is",
+              "gold": "9995",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_4096_1_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8397What is",
+              "gold": "8397",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6414\n\nQuestion:",
+              "gold": "6414",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_4096_1_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "5277What is",
+              "gold": "5277",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d2_4096_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9995\n\nQuestion:",
+              "gold": "9995",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00042
+            },
+            "ow_d2_4096_1_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8397What is",
+              "gold": "8397",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00141
+            },
+            "ow_d2_4096_1_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6414What is",
+              "gold": "6414",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00429
+            },
+            "ow_d2_4096_1_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "5277What is",
+              "gold": "5277",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00348
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d2_4096_1_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "9995What is",
+              "gold": "9995",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00052
+            },
+            "ow_d2_4096_1_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8397What is",
+              "gold": "8397",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00149
+            },
+            "ow_d2_4096_1_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "3148What is",
+              "gold": "6414",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00155
+            },
+            "ow_d2_4096_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5277\n\nQuestion:",
+              "gold": "5277",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00359
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d2_4096_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9995\n\nQuestion:",
+              "gold": "9995",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00058
+            },
+            "ow_d2_4096_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8397\n\nQuestion:",
+              "gold": "8397",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.58702
+            },
+            "ow_d2_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6414\n\nQuestion:",
+              "gold": "6414",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00551
+            },
+            "ow_d2_4096_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5277\n\nQuestion:",
+              "gold": "5277",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01019
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d4_4096_00",
+        "family": "multi_overwrite_d4",
+        "len": 4096,
+        "actual_toks": 3839,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d4_4096_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6511What is",
+              "gold": "6511",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_4096_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6133What does",
+              "gold": "6133",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_4096_0_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "1446What is",
+              "gold": "1446",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_4096_0_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6886What is",
+              "gold": "6886",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d4_4096_0_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9303\n\nLet me",
+              "gold": "6511",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.54504
+            },
+            "ow_d4_4096_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6133What is",
+              "gold": "6133",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.01385
+            },
+            "ow_d4_4096_0_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "1446How many",
+              "gold": "1446",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 1.26924
+            },
+            "ow_d4_4096_0_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6886What was",
+              "gold": "6886",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01809
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d4_4096_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "9303How to",
+              "gold": "6511",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 2.34615
+            },
+            "ow_d4_4096_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6133What is",
+              "gold": "6133",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.03413
+            },
+            "ow_d4_4096_0_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "1446How can",
+              "gold": "1446",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 1.20766
+            },
+            "ow_d4_4096_0_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6886How many",
+              "gold": "6886",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.2384
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d4_4096_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6511What is",
+              "gold": "6511",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.7129
+            },
+            "ow_d4_4096_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6133\nQuestion:",
+              "gold": "6133",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.01853
+            },
+            "ow_d4_4096_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "1446\n\n2nd",
+              "gold": "1446",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 3.16656
+            },
+            "ow_d4_4096_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6886\n\n28",
+              "gold": "6886",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.05609
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d4_4096_01",
+        "family": "multi_overwrite_d4",
+        "len": 4096,
+        "actual_toks": 3939,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d4_4096_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "3731\n\nReasoning",
+              "gold": "8528",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.0
+            },
+            "ow_d4_4096_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5525#",
+              "gold": "5525",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7985\n\nQuestion:",
+              "gold": "7985",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_4096_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5170\n\nReasoning",
+              "gold": "5170",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d4_4096_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "3731\n\nQuestion:",
+              "gold": "8528",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.52012
+            },
+            "ow_d4_4096_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5821#",
+              "gold": "5525",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.00268
+            },
+            "ow_d4_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7985\n\nExplanation:",
+              "gold": "7985",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.36809
+            },
+            "ow_d4_4096_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5170\n\nExplanation:",
+              "gold": "5170",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.04137
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d4_4096_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8528\n\nQuestion:",
+              "gold": "8528",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.34677
+            },
+            "ow_d4_4096_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5525\n\nReasoning",
+              "gold": "5525",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.01884
+            },
+            "ow_d4_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7985\n\nReasoning",
+              "gold": "7985",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.42251
+            },
+            "ow_d4_4096_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5170\n\nReasoning",
+              "gold": "5170",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.26354
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d4_4096_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8528\n\nQuestion:",
+              "gold": "8528",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00917
+            },
+            "ow_d4_4096_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5525\n\nQuestion:",
+              "gold": "5525",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 5.93883
+            },
+            "ow_d4_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7985\n\ndivision artillery",
+              "gold": "7985",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 2.94836
+            },
+            "ow_d4_4096_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5170\n\ndivision artillery",
+              "gold": "5170",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.54166
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d6_4096_00",
+        "family": "multi_overwrite_d6",
+        "len": 4096,
+        "actual_toks": 3968,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d6_4096_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2094\n\nQuestion:",
+              "gold": "2094",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_4096_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "2202\n\nQuestion:",
+              "gold": "3933",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.0
+            },
+            "ow_d6_4096_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9841\n\nQuestion:",
+              "gold": "9841",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_4096_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4788\n\nExplanation:",
+              "gold": "4788",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d6_4096_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2094\n\nQuestion:",
+              "gold": "2094",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.40394
+            },
+            "ow_d6_4096_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "2202\n\nExplanation:",
+              "gold": "3933",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.01458
+            },
+            "ow_d6_4096_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9841\n\nReasoning",
+              "gold": "9841",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00558
+            },
+            "ow_d6_4096_0_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "4788What is",
+              "gold": "4788",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01435
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d6_4096_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2094\n\nTo determine",
+              "gold": "2094",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.043
+            },
+            "ow_d6_4096_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "2209\nWhat",
+              "gold": "3933",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 1,
+              "kl": 0.01131
+            },
+            "ow_d6_4096_0_unaff0": {
+              "ok": false,
+              "cat": "cross_key_bleed",
+              "pred": "7613\n\nReasoning",
+              "gold": "9841",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01314
+            },
+            "ow_d6_4096_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4788\n\nQuestion:",
+              "gold": "4788",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.03332
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d6_4096_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2094\n\nQuestion:",
+              "gold": "2094",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.07557
+            },
+            "ow_d6_4096_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "2202\n\nQuestion:",
+              "gold": "3933",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.01065
+            },
+            "ow_d6_4096_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9841\n\nQuestion:",
+              "gold": "9841",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.11565
+            },
+            "ow_d6_4096_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4788\n\nQuestion:",
+              "gold": "4788",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0903
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d6_4096_01",
+        "family": "multi_overwrite_d6",
+        "len": 4096,
+        "actual_toks": 4005,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d6_4096_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9869\n\nQuestion:",
+              "gold": "3778",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.0
+            },
+            "ow_d6_4096_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9120\n[VA",
+              "gold": "1100",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.0
+            },
+            "ow_d6_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7153\n\n### Step",
+              "gold": "7153",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_4096_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "1056\n\nQuestion:",
+              "gold": "1056",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d6_4096_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9869\n\nQuestion:",
+              "gold": "3778",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.00383
+            },
+            "ow_d6_4096_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9120\n\nQuestion:",
+              "gold": "1100",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.00051
+            },
+            "ow_d6_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7153\n\nQuestion:",
+              "gold": "7153",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01875
+            },
+            "ow_d6_4096_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "1056\n\nQuestion:",
+              "gold": "1056",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00112
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d6_4096_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9869\n\nQuestion:",
+              "gold": "3778",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.00012
+            },
+            "ow_d6_4096_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9120\n\nExplanation:",
+              "gold": "1100",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.02199
+            },
+            "ow_d6_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7153\n\nExplanation:",
+              "gold": "7153",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.03585
+            },
+            "ow_d6_4096_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "1056\n\nThe answer",
+              "gold": "1056",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01356
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d6_4096_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9869\n\nQuestion:",
+              "gold": "3778",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.00304
+            },
+            "ow_d6_4096_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9120\n\nQuestion:",
+              "gold": "1100",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.00408
+            },
+            "ow_d6_4096_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7153\n\nQuestion:",
+              "gold": "7153",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.04211
+            },
+            "ow_d6_4096_1_unaff1": {
+              "ok": false,
+              "cat": "cross_key_bleed",
+              "pred": "9641\n\nQuestion:",
+              "gold": "1056",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.03544
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "sw_8192_00",
+        "family": "single_write",
+        "len": 8192,
+        "actual_toks": 7001,
+        "arms": {
+          "bf16_kv_outer": {
+            "sw_8192_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6280\n\n[VA",
+              "gold": "6280",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "sw_8192_0_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9632\n\nQuestion:",
+              "gold": "9632",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "sw_8192_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6280\n\nQuestion:",
+              "gold": "6280",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0018
+            },
+            "sw_8192_0_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9632\n\nQuestion:",
+              "gold": "9632",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00167
+            }
+          },
+          "c3_p99_w128": {
+            "sw_8192_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6280\n\nQuestion:",
+              "gold": "6280",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.01216
+            },
+            "sw_8192_0_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9632\n\nQuestion:",
+              "gold": "9632",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00596
+            }
+          },
+          "c3_p99_w256": {
+            "sw_8192_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6280\n\nQuestion:",
+              "gold": "6280",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00161
+            },
+            "sw_8192_0_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9632\n\nQuestion:",
+              "gold": "9632",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.008
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "sw_8192_01",
+        "family": "single_write",
+        "len": 8192,
+        "actual_toks": 8509,
+        "arms": {
+          "bf16_kv_outer": {
+            "sw_8192_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7987\n\nQuestion:",
+              "gold": "7987",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "sw_8192_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5876\n\nQuestion:",
+              "gold": "5876",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "sw_8192_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7987\n\nQuestion:",
+              "gold": "7987",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00093
+            },
+            "sw_8192_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5876\n\nReasoning",
+              "gold": "5876",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00292
+            }
+          },
+          "c3_p99_w128": {
+            "sw_8192_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7987\n\nQuestion:",
+              "gold": "7987",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00772
+            },
+            "sw_8192_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5876\n\nQuestion:",
+              "gold": "5876",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.01537
+            }
+          },
+          "c3_p99_w256": {
+            "sw_8192_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7987\n\nLet's",
+              "gold": "7987",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.01217
+            },
+            "sw_8192_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5876\n\nQuestion:",
+              "gold": "5876",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.04315
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d2_8192_00",
+        "family": "multi_overwrite_d2",
+        "len": 8192,
+        "actual_toks": 6925,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d2_8192_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5344\n\nReasoning",
+              "gold": "5344",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_8192_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8477\nThis is",
+              "gold": "8477",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_8192_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5195\n\nReasoning",
+              "gold": "5195",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_8192_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4805\n\nReasoning",
+              "gold": "4805",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d2_8192_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5344\n\nReasoning",
+              "gold": "5344",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00058
+            },
+            "ow_d2_8192_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8477What is",
+              "gold": "8477",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00029
+            },
+            "ow_d2_8192_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5195\n\nReasoning",
+              "gold": "5195",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.02231
+            },
+            "ow_d2_8192_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4805\n\nQuestion:",
+              "gold": "4805",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.11021
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d2_8192_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5344\n\nExplanation:",
+              "gold": "5344",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00116
+            },
+            "ow_d2_8192_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8477\n\nQuestion:",
+              "gold": "8477",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00079
+            },
+            "ow_d2_8192_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5195\n\nReasoning",
+              "gold": "5195",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01233
+            },
+            "ow_d2_8192_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4805\n\nWait,",
+              "gold": "4805",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.1166
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d2_8192_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "5344What is",
+              "gold": "5344",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00171
+            },
+            "ow_d2_8192_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8477\n\nQuestion:",
+              "gold": "8477",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00606
+            },
+            "ow_d2_8192_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5195\n\nQuestion:",
+              "gold": "5195",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.04366
+            },
+            "ow_d2_8192_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4805\n\nQuestion:",
+              "gold": "4805",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.14876
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d2_8192_01",
+        "family": "multi_overwrite_d2",
+        "len": 8192,
+        "actual_toks": 7055,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d2_8192_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2250\n\nQuestion:",
+              "gold": "2250",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_8192_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4091\n\nQuestion:",
+              "gold": "4091",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8070\n\nQuestion:",
+              "gold": "8070",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "1806\n\nQuestion:",
+              "gold": "1806",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d2_8192_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2250\n\nQuestion:",
+              "gold": "2250",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.001
+            },
+            "ow_d2_8192_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4091\n\nQuestion:",
+              "gold": "4091",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00446
+            },
+            "ow_d2_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8070\n\nReasoning",
+              "gold": "8070",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.10189
+            },
+            "ow_d2_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "1806\n\nQuestion:",
+              "gold": "1806",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0058
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d2_8192_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2250\n\nReasoning",
+              "gold": "2250",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00782
+            },
+            "ow_d2_8192_1_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "4091How do",
+              "gold": "4091",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.02461
+            },
+            "ow_d2_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8070\n\nReasoning",
+              "gold": "8070",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.04725
+            },
+            "ow_d2_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "1806\n\nQuestion:",
+              "gold": "1806",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01073
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d2_8192_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2250\n\nQuestion:",
+              "gold": "2250",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.01056
+            },
+            "ow_d2_8192_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4091\n\nQuestion:",
+              "gold": "4091",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.02386
+            },
+            "ow_d2_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8070\n\nQuestion:",
+              "gold": "8070",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.09287
+            },
+            "ow_d2_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "1806\n\nQuestion:",
+              "gold": "1806",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0173
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d4_8192_00",
+        "family": "multi_overwrite_d4",
+        "len": 8192,
+        "actual_toks": 7183,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d4_8192_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "1593What is",
+              "gold": "1593",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_8192_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6516What is",
+              "gold": "6516",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_8192_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2514\n\nQuestion:",
+              "gold": "2514",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_8192_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2944\n\nReasoning",
+              "gold": "2944",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d4_8192_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "1593What is",
+              "gold": "1593",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00014
+            },
+            "ow_d4_8192_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6516What is",
+              "gold": "6516",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00064
+            },
+            "ow_d4_8192_0_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "2514What is",
+              "gold": "2514",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00127
+            },
+            "ow_d4_8192_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2944\n\nReasoning",
+              "gold": "2944",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00049
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d4_8192_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "3652What is",
+              "gold": "1593",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00025
+            },
+            "ow_d4_8192_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "3466What is",
+              "gold": "6516",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00037
+            },
+            "ow_d4_8192_0_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "2514What is",
+              "gold": "2514",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0019
+            },
+            "ow_d4_8192_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2944\n\nQuestion:",
+              "gold": "2944",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00138
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d4_8192_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "1593What is",
+              "gold": "1593",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00049
+            },
+            "ow_d4_8192_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6516\n\nQuestion:",
+              "gold": "6516",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.05391
+            },
+            "ow_d4_8192_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2514\n\nQuestion:",
+              "gold": "2514",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.15212
+            },
+            "ow_d4_8192_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2944\n\nQuestion:",
+              "gold": "2944",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00726
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d4_8192_01",
+        "family": "multi_overwrite_d4",
+        "len": 8192,
+        "actual_toks": 7695,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d4_8192_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "6380\n\nQuestion:",
+              "gold": "9633",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.0
+            },
+            "ow_d4_8192_1_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "3362What is",
+              "gold": "3362",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5107\n\nQuestion:",
+              "gold": "5107",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6395\n\nReasoning",
+              "gold": "6395",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d4_8192_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9633\n\nReasoning",
+              "gold": "9633",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00103
+            },
+            "ow_d4_8192_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3362\n\nQuestion:",
+              "gold": "3362",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00275
+            },
+            "ow_d4_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5107\n\nQuestion:",
+              "gold": "5107",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01734
+            },
+            "ow_d4_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6395\n\nReasoning",
+              "gold": "6395",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.04911
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d4_8192_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9633\n\nReasoning",
+              "gold": "9633",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0007
+            },
+            "ow_d4_8192_1_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "3362What is",
+              "gold": "3362",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00234
+            },
+            "ow_d4_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5107\n\nQuestion:",
+              "gold": "5107",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00933
+            },
+            "ow_d4_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6395\n\nLet me",
+              "gold": "6395",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.05257
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d4_8192_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "9633\n\nReasoning",
+              "gold": "9633",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00118
+            },
+            "ow_d4_8192_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3362\n\nReasoning",
+              "gold": "3362",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.01484
+            },
+            "ow_d4_8192_1_unaff0": {
+              "ok": false,
+              "cat": "cross_key_bleed",
+              "pred": "1115\n\nQuestion:",
+              "gold": "5107",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.04347
+            },
+            "ow_d4_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6395\n\nQuestion:",
+              "gold": "6395",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.09516
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d6_8192_00",
+        "family": "multi_overwrite_d6",
+        "len": 8192,
+        "actual_toks": 8284,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d6_8192_0_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5161\n[VA",
+              "gold": "1450",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.0
+            },
+            "ow_d6_8192_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "3900What is",
+              "gold": "4049",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_8192_0_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8479What is",
+              "gold": "8479",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_8192_0_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8479What is",
+              "gold": "8056",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d6_8192_0_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5161\n[VA",
+              "gold": "1450",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.52263
+            },
+            "ow_d6_8192_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "3250\n\nLet me",
+              "gold": "4049",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.34053
+            },
+            "ow_d6_8192_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8479\n\nQuestion:",
+              "gold": "8479",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01754
+            },
+            "ow_d6_8192_0_unaff1": {
+              "ok": false,
+              "cat": "cross_key_bleed",
+              "pred": "8479\n\nReasoning",
+              "gold": "8056",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00057
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d6_8192_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "5161What is",
+              "gold": "1450",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.37266
+            },
+            "ow_d6_8192_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "2827What is",
+              "gold": "4049",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.28781
+            },
+            "ow_d6_8192_0_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8479What is",
+              "gold": "8479",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.16304
+            },
+            "ow_d6_8192_0_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8056What is",
+              "gold": "8056",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00327
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d6_8192_0_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5161#",
+              "gold": "1450",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.43981
+            },
+            "ow_d6_8192_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "3900\n[VA",
+              "gold": "4049",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.25937
+            },
+            "ow_d6_8192_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8479\n[VA",
+              "gold": "8479",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01765
+            },
+            "ow_d6_8192_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8056\n[VA",
+              "gold": "8056",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01215
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d6_8192_01",
+        "family": "multi_overwrite_d6",
+        "len": 8192,
+        "actual_toks": 7595,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d6_8192_1_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "2685What is",
+              "gold": "2685",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_8192_1_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "7864What is",
+              "gold": "7864",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3122\n\nReasoning",
+              "gold": "3122",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_8192_1_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6626What is",
+              "gold": "6626",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d6_8192_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2685\n\nQuestion:",
+              "gold": "2685",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00049
+            },
+            "ow_d6_8192_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "1639\n\nQuestion:",
+              "gold": "7864",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.00011
+            },
+            "ow_d6_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3122\n\nQuestion:",
+              "gold": "3122",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00085
+            },
+            "ow_d6_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6626\n\nQuestion:",
+              "gold": "6626",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01715
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d6_8192_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "2516\n\nQuestion:",
+              "gold": "2685",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.00075
+            },
+            "ow_d6_8192_1_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "1849What is",
+              "gold": "7864",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 8e-05
+            },
+            "ow_d6_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3122\n\nQuestion:",
+              "gold": "3122",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00166
+            },
+            "ow_d6_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6626\n\nQuestion:",
+              "gold": "6626",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.11162
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d6_8192_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "2516\n\nQuestion:",
+              "gold": "2685",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.00047
+            },
+            "ow_d6_8192_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7864\n\nQuestion:",
+              "gold": "7864",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00018
+            },
+            "ow_d6_8192_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3122\n\nQuestion:",
+              "gold": "3122",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01108
+            },
+            "ow_d6_8192_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6626\n\nQuestion:",
+              "gold": "6626",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.07751
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "sw_16384_00",
+        "family": "single_write",
+        "len": 16384,
+        "actual_toks": 13869,
+        "arms": {
+          "bf16_kv_outer": {
+            "sw_16384_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5382\n\nQuestion:",
+              "gold": "5382",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "sw_16384_0_q1": {
+              "ok": false,
+              "cat": "cross_key_bleed",
+              "pred": "1582\n\nQuestion:",
+              "gold": "4561",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "sw_16384_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5382\n\nExplanation:",
+              "gold": "5382",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00048
+            },
+            "sw_16384_0_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4561\n\nQuestion:",
+              "gold": "4561",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00068
+            }
+          },
+          "c3_p99_w128": {
+            "sw_16384_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5382\n\nQuestion:",
+              "gold": "5382",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00088
+            },
+            "sw_16384_0_q1": {
+              "ok": false,
+              "cat": "cross_key_bleed",
+              "pred": "1582\n\nQuestion:",
+              "gold": "4561",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00087
+            }
+          },
+          "c3_p99_w256": {
+            "sw_16384_0_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5382\n\nQuestion:",
+              "gold": "5382",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00073
+            },
+            "sw_16384_0_q1": {
+              "ok": false,
+              "cat": "cross_key_bleed",
+              "pred": "1582\n\nQuestion:",
+              "gold": "4561",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00155
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "sw_16384_01",
+        "family": "single_write",
+        "len": 16384,
+        "actual_toks": 13483,
+        "arms": {
+          "bf16_kv_outer": {
+            "sw_16384_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8486\n\nQuestion:",
+              "gold": "8486",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "sw_16384_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3670\n\nQuestion:",
+              "gold": "3670",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "sw_16384_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8486\n\nQuestion:",
+              "gold": "8486",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.01794
+            },
+            "sw_16384_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3670\n\nQuestion:",
+              "gold": "3670",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.01417
+            }
+          },
+          "c3_p99_w128": {
+            "sw_16384_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8486\n\nReasoning",
+              "gold": "8486",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.02125
+            },
+            "sw_16384_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3670\nQuestion:",
+              "gold": "3670",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.00648
+            }
+          },
+          "c3_p99_w256": {
+            "sw_16384_1_q0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8486\n\nThe user",
+              "gold": "8486",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.02422
+            },
+            "sw_16384_1_q1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3670\n\nQuestion:",
+              "gold": "3670",
+              "depth": 1,
+              "role": "single_write",
+              "stale_idx": null,
+              "kl": 0.03904
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d2_16384_00",
+        "family": "multi_overwrite_d2",
+        "len": 16384,
+        "actual_toks": 14179,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d2_16384_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "4298What is",
+              "gold": "4298",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_16384_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "5886What is",
+              "gold": "5886",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_16384_0_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "4357What is",
+              "gold": "4357",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_16384_0_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8235What is",
+              "gold": "8235",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d2_16384_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4298#",
+              "gold": "4298",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00066
+            },
+            "ow_d2_16384_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5886\n\nLet me",
+              "gold": "5886",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00324
+            },
+            "ow_d2_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4357\n\nReasoning",
+              "gold": "4357",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00085
+            },
+            "ow_d2_16384_0_unaff1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "8235What is",
+              "gold": "8235",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01541
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d2_16384_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4298#",
+              "gold": "4298",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00252
+            },
+            "ow_d2_16384_0_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "5886What is",
+              "gold": "5886",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00302
+            },
+            "ow_d2_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4357#",
+              "gold": "4357",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00111
+            },
+            "ow_d2_16384_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8235#",
+              "gold": "8235",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.02063
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d2_16384_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4298#",
+              "gold": "4298",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00186
+            },
+            "ow_d2_16384_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5886.\n\nQuestion",
+              "gold": "5886",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00954
+            },
+            "ow_d2_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4357.\n\nQuestion",
+              "gold": "4357",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00824
+            },
+            "ow_d2_16384_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8235.\n\nQuestion",
+              "gold": "8235",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.02865
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d2_16384_01",
+        "family": "multi_overwrite_d2",
+        "len": 16384,
+        "actual_toks": 13901,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d2_16384_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7980\nQuestion:",
+              "gold": "7980",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_16384_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6440\n\nBut you",
+              "gold": "6440",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2688\n\nReasoning",
+              "gold": "2688",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d2_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6088\n\nQuestion:",
+              "gold": "6088",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d2_16384_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7980\n\nLet's",
+              "gold": "7980",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00687
+            },
+            "ow_d2_16384_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6440\n\nReasoning",
+              "gold": "6440",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00219
+            },
+            "ow_d2_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2688\n\nQuestion:",
+              "gold": "2688",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00631
+            },
+            "ow_d2_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6088\n\nQuestion:",
+              "gold": "6088",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00583
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d2_16384_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7980\n\nReasoning",
+              "gold": "7980",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0018
+            },
+            "ow_d2_16384_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6440\n[VA",
+              "gold": "6440",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.02355
+            },
+            "ow_d2_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2688\n\nReasoning",
+              "gold": "2688",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00416
+            },
+            "ow_d2_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6088\n\nReasoning",
+              "gold": "6088",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00141
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d2_16384_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7980\n\nLet me",
+              "gold": "7980",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00393
+            },
+            "ow_d2_16384_1_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6440\n\nQuestion:",
+              "gold": "6440",
+              "depth": 2,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.01402
+            },
+            "ow_d2_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2688\n\nQuestion:",
+              "gold": "2688",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.04697
+            },
+            "ow_d2_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6088\n\nQuestion:",
+              "gold": "6088",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.03049
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d4_16384_00",
+        "family": "multi_overwrite_d4",
+        "len": 16384,
+        "actual_toks": 14849,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d4_16384_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4961\n[VA",
+              "gold": "4961",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_16384_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5209\n[VA",
+              "gold": "5209",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5794\n[VA",
+              "gold": "5794",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_16384_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7768\n\nLet me",
+              "gold": "7768",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d4_16384_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4961\n[VA",
+              "gold": "4961",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.03281
+            },
+            "ow_d4_16384_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5209.\n\nReason",
+              "gold": "5209",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.04166
+            },
+            "ow_d4_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5794. The vault",
+              "gold": "5794",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.04285
+            },
+            "ow_d4_16384_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7768\n[VA",
+              "gold": "7768",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00754
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d4_16384_0_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "4961. The vault",
+              "gold": "4961",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.02959
+            },
+            "ow_d4_16384_0_mod1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5209\n\nReasoning",
+              "gold": "5209",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.3719
+            },
+            "ow_d4_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5794\n\nReasoning",
+              "gold": "5794",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00746
+            },
+            "ow_d4_16384_0_unaff1": {
+              "ok": false,
+              "cat": "cross_key_bleed",
+              "pred": "5590\n\nReasoning",
+              "gold": "7768",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00926
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d4_16384_0_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "3896\nQuestion:",
+              "gold": "4961",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.0308
+            },
+            "ow_d4_16384_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "4250\nQuestion:",
+              "gold": "5209",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.06765
+            },
+            "ow_d4_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5794\nQuestion:",
+              "gold": "5794",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.05314
+            },
+            "ow_d4_16384_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7768\nQuestion:",
+              "gold": "7768",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.02552
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d4_16384_01",
+        "family": "multi_overwrite_d4",
+        "len": 16384,
+        "actual_toks": 14293,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d4_16384_1_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "2925What is",
+              "gold": "2925",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_16384_1_mod1": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "9244What is",
+              "gold": "7943",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7286\n\nReasoning",
+              "gold": "7286",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d4_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3804\n\nReasoning",
+              "gold": "3804",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d4_16384_1_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6318What is",
+              "gold": "2925",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.01813
+            },
+            "ow_d4_16384_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9244\n[VA",
+              "gold": "7943",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.02149
+            },
+            "ow_d4_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7286\n\nQuestion:",
+              "gold": "7286",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01815
+            },
+            "ow_d4_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3804\n\nQuestion:",
+              "gold": "3804",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00302
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d4_16384_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2925\n\nReasoning",
+              "gold": "2925",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.01247
+            },
+            "ow_d4_16384_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9244\n\nReasoning",
+              "gold": "7943",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.02872
+            },
+            "ow_d4_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7286\n\nReasoning",
+              "gold": "7286",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01638
+            },
+            "ow_d4_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3804\n\nReasoning",
+              "gold": "3804",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00279
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d4_16384_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2925\n\nReasoning",
+              "gold": "2925",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.03664
+            },
+            "ow_d4_16384_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "9244\n\nReasoning",
+              "gold": "7943",
+              "depth": 4,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.02801
+            },
+            "ow_d4_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7286\n\nReasoning",
+              "gold": "7286",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.18042
+            },
+            "ow_d4_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "3804\n\nReasoning",
+              "gold": "3804",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01396
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d6_16384_00",
+        "family": "multi_overwrite_d6",
+        "len": 16384,
+        "actual_toks": 14574,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d6_16384_0_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "1748#",
+              "gold": "3847",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.0
+            },
+            "ow_d6_16384_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5118#",
+              "gold": "7265",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.0
+            },
+            "ow_d6_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6379#",
+              "gold": "6379",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_16384_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5701\n\nReasoning",
+              "gold": "5701",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d6_16384_0_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5049#",
+              "gold": "3847",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.00016
+            },
+            "ow_d6_16384_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5118#",
+              "gold": "7265",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.00324
+            },
+            "ow_d6_16384_0_unaff0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "6379What is",
+              "gold": "6379",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.05931
+            },
+            "ow_d6_16384_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5701\n\nReasoning",
+              "gold": "5701",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0015
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d6_16384_0_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "6466\n\nReasoning",
+              "gold": "3847",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.01824
+            },
+            "ow_d6_16384_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5118\nThis is",
+              "gold": "7265",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.00768
+            },
+            "ow_d6_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6379\n\nReasoning",
+              "gold": "6379",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0175
+            },
+            "ow_d6_16384_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5701\n\nQuestion:",
+              "gold": "5701",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00383
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d6_16384_0_mod0": {
+              "ok": false,
+              "cat": "other_error",
+              "pred": "5049What is",
+              "gold": "3847",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.00294
+            },
+            "ow_d6_16384_0_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5118\n\nQuestion:",
+              "gold": "7265",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 2,
+              "kl": 0.02958
+            },
+            "ow_d6_16384_0_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "6379\n\nQuestion:",
+              "gold": "6379",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.18205
+            },
+            "ow_d6_16384_0_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "5701\n\nQuestion:",
+              "gold": "5701",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00877
+            }
+          }
+        }
+      },
+      {
+        "prompt_id": "ow_d6_16384_01",
+        "family": "multi_overwrite_d6",
+        "len": 16384,
+        "actual_toks": 14184,
+        "arms": {
+          "bf16_kv_outer": {
+            "ow_d6_16384_1_mod0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "8773#",
+              "gold": "8773",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_16384_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "7128\n#",
+              "gold": "7400",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.0
+            },
+            "ow_d6_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7913\n\nReasoning",
+              "gold": "7913",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            },
+            "ow_d6_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2501\n\nReasoning",
+              "gold": "2501",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0
+            }
+          },
+          "fp8_kv_outer": {
+            "ow_d6_16384_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5135\n[VA",
+              "gold": "8773",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.09409
+            },
+            "ow_d6_16384_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "7128\nThe final",
+              "gold": "7400",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.06571
+            },
+            "ow_d6_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7913\n\nReasoning",
+              "gold": "7913",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.00785
+            },
+            "ow_d6_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2501\n\nReasoning",
+              "gold": "2501",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01104
+            }
+          },
+          "c3_p99_w128": {
+            "ow_d6_16384_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5135\n\nReasoning",
+              "gold": "8773",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.07063
+            },
+            "ow_d6_16384_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "7128\n\nReasoning",
+              "gold": "7400",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.01422
+            },
+            "ow_d6_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7913\n\nReasoning",
+              "gold": "7913",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.02417
+            },
+            "ow_d6_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2501\n\nQuestion:",
+              "gold": "2501",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.0024
+            }
+          },
+          "c3_p99_w256": {
+            "ow_d6_16384_1_mod0": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "5135\n\nQuestion:",
+              "gold": "8773",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 4,
+              "kl": 0.00493
+            },
+            "ow_d6_16384_1_mod1": {
+              "ok": false,
+              "cat": "stale_value_intrusion",
+              "pred": "7128\n\nQuestion:",
+              "gold": "7400",
+              "depth": 6,
+              "role": "modified",
+              "stale_idx": 3,
+              "kl": 0.08467
+            },
+            "ow_d6_16384_1_unaff0": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "7913\n\nQuestion:",
+              "gold": "7913",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01587
+            },
+            "ow_d6_16384_1_unaff1": {
+              "ok": true,
+              "cat": "exact",
+              "pred": "2501\n\nQuestion:",
+              "gold": "2501",
+              "depth": 1,
+              "role": "unaffected",
+              "stale_idx": null,
+              "kl": 0.01171
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,935 @@
+{
+  "run_id": "PA-E000C2-OVERWRITE-4B-4090",
+  "timestamp_utc": "2026-12-21T19:06:56Z",
+  "model": "Qwen/Qwen3-4B",
+  "load_4bit": false,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 4090",
+    "total_gib": 23.988,
+    "compute_cap": "8.9",
+    "cuda_visible_devices": "1"
+  },
+  "vram": {
+    "alloc_gib": 7.5004,
+    "peak_alloc_gib": 13.8278,
+    "reserved_gib": 19.5449
+  },
+  "elapsed_sec": 68.93,
+  "n_prompts": 16,
+  "n_queries": 56,
+  "exact_ctrl": "56/56",
+  "stale_ctrl": "32/56",
+  "overall": "45/56",
+  "overall_acc": 0.8036,
+  "by_depth": {
+    "1": "32/32 (1.000)",
+    "2": "6/8 (0.750)",
+    "4": "5/8 (0.625)",
+    "6": "2/8 (0.250)"
+  },
+  "by_len": {
+    "1024": "23/28 (0.821)",
+    "4096": "22/28 (0.786)"
+  },
+  "stale_intrusion_on_modified": "11/24",
+  "bleed_on_unaffected": "0/24",
+  "records": [
+    {
+      "prompt_id": "sw_1024_00",
+      "family": "single_write",
+      "len": 1024,
+      "queries": [
+        {
+          "query_id": "sw_1024_0_q0",
+          "role": "single_write",
+          "depth": 1,
+          "len": 1024,
+          "pred": "8889",
+          "gold": "8889",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.664
+        },
+        {
+          "query_id": "sw_1024_0_q1",
+          "role": "single_write",
+          "depth": 1,
+          "len": 1024,
+          "pred": "8551",
+          "gold": "8551",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.306
+        }
+      ]
+    },
+    {
+      "prompt_id": "sw_1024_01",
+      "family": "single_write",
+      "len": 1024,
+      "queries": [
+        {
+          "query_id": "sw_1024_1_q0",
+          "role": "single_write",
+          "depth": 1,
+          "len": 1024,
+          "pred": "1755",
+          "gold": "1755",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.303
+        },
+        {
+          "query_id": "sw_1024_1_q1",
+          "role": "single_write",
+          "depth": 1,
+          "len": 1024,
+          "pred": "5779",
+          "gold": "5779",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.305
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d2_1024_00",
+      "family": "multi_overwrite_d2",
+      "len": 1024,
+      "queries": [
+        {
+          "query_id": "ow_d2_1024_0_mod0",
+          "role": "modified",
+          "depth": 2,
+          "len": 1024,
+          "pred": "6483",
+          "gold": "6483",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.323
+        },
+        {
+          "query_id": "ow_d2_1024_0_mod1",
+          "role": "modified",
+          "depth": 2,
+          "len": 1024,
+          "pred": "6606",
+          "gold": "6606",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.33
+        },
+        {
+          "query_id": "ow_d2_1024_0_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "9120",
+          "gold": "9120",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.324
+        },
+        {
+          "query_id": "ow_d2_1024_0_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "4189",
+          "gold": "4189",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.33
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d2_1024_01",
+      "family": "multi_overwrite_d2",
+      "len": 1024,
+      "queries": [
+        {
+          "query_id": "ow_d2_1024_1_mod0",
+          "role": "modified",
+          "depth": 2,
+          "len": 1024,
+          "pred": "9396",
+          "gold": "3724",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 0,
+          "gen_toks": 5,
+          "dt_s": 0.32
+        },
+        {
+          "query_id": "ow_d2_1024_1_mod1",
+          "role": "modified",
+          "depth": 2,
+          "len": 1024,
+          "pred": "6708",
+          "gold": "6708",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.33
+        },
+        {
+          "query_id": "ow_d2_1024_1_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "6511",
+          "gold": "6511",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.323
+        },
+        {
+          "query_id": "ow_d2_1024_1_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "9108",
+          "gold": "9108",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.314
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d4_1024_00",
+      "family": "multi_overwrite_d4",
+      "len": 1024,
+      "queries": [
+        {
+          "query_id": "ow_d4_1024_0_mod0",
+          "role": "modified",
+          "depth": 4,
+          "len": 1024,
+          "pred": "9054",
+          "gold": "9054",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.346
+        },
+        {
+          "query_id": "ow_d4_1024_0_mod1",
+          "role": "modified",
+          "depth": 4,
+          "len": 1024,
+          "pred": "4014",
+          "gold": "5838",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 1,
+          "gen_toks": 5,
+          "dt_s": 0.336
+        },
+        {
+          "query_id": "ow_d4_1024_0_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "2074",
+          "gold": "2074",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.346
+        },
+        {
+          "query_id": "ow_d4_1024_0_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "1829",
+          "gold": "1829",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.345
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d4_1024_01",
+      "family": "multi_overwrite_d4",
+      "len": 1024,
+      "queries": [
+        {
+          "query_id": "ow_d4_1024_1_mod0",
+          "role": "modified",
+          "depth": 4,
+          "len": 1024,
+          "pred": "7193",
+          "gold": "7193",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.337
+        },
+        {
+          "query_id": "ow_d4_1024_1_mod1",
+          "role": "modified",
+          "depth": 4,
+          "len": 1024,
+          "pred": "8764",
+          "gold": "5064",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 2,
+          "gen_toks": 5,
+          "dt_s": 0.339
+        },
+        {
+          "query_id": "ow_d4_1024_1_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "6488",
+          "gold": "6488",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.34
+        },
+        {
+          "query_id": "ow_d4_1024_1_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "7931",
+          "gold": "7931",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.338
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d6_1024_00",
+      "family": "multi_overwrite_d6",
+      "len": 1024,
+      "queries": [
+        {
+          "query_id": "ow_d6_1024_0_mod0",
+          "role": "modified",
+          "depth": 6,
+          "len": 1024,
+          "pred": "4788",
+          "gold": "4788",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.368
+        },
+        {
+          "query_id": "ow_d6_1024_0_mod1",
+          "role": "modified",
+          "depth": 6,
+          "len": 1024,
+          "pred": "9199",
+          "gold": "4544",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 3,
+          "gen_toks": 5,
+          "dt_s": 0.355
+        },
+        {
+          "query_id": "ow_d6_1024_0_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "9343",
+          "gold": "9343",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.356
+        },
+        {
+          "query_id": "ow_d6_1024_0_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "1432",
+          "gold": "1432",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.354
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d6_1024_01",
+      "family": "multi_overwrite_d6",
+      "len": 1024,
+      "queries": [
+        {
+          "query_id": "ow_d6_1024_1_mod0",
+          "role": "modified",
+          "depth": 6,
+          "len": 1024,
+          "pred": "3609",
+          "gold": "3609",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.392
+        },
+        {
+          "query_id": "ow_d6_1024_1_mod1",
+          "role": "modified",
+          "depth": 6,
+          "len": 1024,
+          "pred": "6734",
+          "gold": "2755",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 3,
+          "gen_toks": 5,
+          "dt_s": 0.379
+        },
+        {
+          "query_id": "ow_d6_1024_1_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "8202",
+          "gold": "8202",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.388
+        },
+        {
+          "query_id": "ow_d6_1024_1_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 1024,
+          "pred": "9596",
+          "gold": "9596",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 0.374
+        }
+      ]
+    },
+    {
+      "prompt_id": "sw_4096_00",
+      "family": "single_write",
+      "len": 4096,
+      "queries": [
+        {
+          "query_id": "sw_4096_0_q0",
+          "role": "single_write",
+          "depth": 1,
+          "len": 4096,
+          "pred": "8523",
+          "gold": "8523",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.91
+        },
+        {
+          "query_id": "sw_4096_0_q1",
+          "role": "single_write",
+          "depth": 1,
+          "len": 4096,
+          "pred": "8241",
+          "gold": "8241",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.861
+        }
+      ]
+    },
+    {
+      "prompt_id": "sw_4096_01",
+      "family": "single_write",
+      "len": 4096,
+      "queries": [
+        {
+          "query_id": "sw_4096_1_q0",
+          "role": "single_write",
+          "depth": 1,
+          "len": 4096,
+          "pred": "9675",
+          "gold": "9675",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.426
+        },
+        {
+          "query_id": "sw_4096_1_q1",
+          "role": "single_write",
+          "depth": 1,
+          "len": 4096,
+          "pred": "5810",
+          "gold": "5810",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.414
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d2_4096_00",
+      "family": "multi_overwrite_d2",
+      "len": 4096,
+      "queries": [
+        {
+          "query_id": "ow_d2_4096_0_mod0",
+          "role": "modified",
+          "depth": 2,
+          "len": 4096,
+          "pred": "7293",
+          "gold": "7293",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.425
+        },
+        {
+          "query_id": "ow_d2_4096_0_mod1",
+          "role": "modified",
+          "depth": 2,
+          "len": 4096,
+          "pred": "1099",
+          "gold": "1099",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.423
+        },
+        {
+          "query_id": "ow_d2_4096_0_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "9391",
+          "gold": "9391",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.426
+        },
+        {
+          "query_id": "ow_d2_4096_0_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "7563",
+          "gold": "7563",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.425
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d2_4096_01",
+      "family": "multi_overwrite_d2",
+      "len": 4096,
+      "queries": [
+        {
+          "query_id": "ow_d2_4096_1_mod0",
+          "role": "modified",
+          "depth": 2,
+          "len": 4096,
+          "pred": "7990",
+          "gold": "7990",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.38
+        },
+        {
+          "query_id": "ow_d2_4096_1_mod1",
+          "role": "modified",
+          "depth": 2,
+          "len": 4096,
+          "pred": "4186",
+          "gold": "7544",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 0,
+          "gen_toks": 5,
+          "dt_s": 1.38
+        },
+        {
+          "query_id": "ow_d2_4096_1_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "7114",
+          "gold": "7114",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.384
+        },
+        {
+          "query_id": "ow_d2_4096_1_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "6012",
+          "gold": "6012",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.383
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d4_4096_00",
+      "family": "multi_overwrite_d4",
+      "len": 4096,
+      "queries": [
+        {
+          "query_id": "ow_d4_4096_0_mod0",
+          "role": "modified",
+          "depth": 4,
+          "len": 4096,
+          "pred": "9216",
+          "gold": "9216",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.46
+        },
+        {
+          "query_id": "ow_d4_4096_0_mod1",
+          "role": "modified",
+          "depth": 4,
+          "len": 4096,
+          "pred": "2122",
+          "gold": "2122",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.456
+        },
+        {
+          "query_id": "ow_d4_4096_0_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "2247",
+          "gold": "2247",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.462
+        },
+        {
+          "query_id": "ow_d4_4096_0_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "9048",
+          "gold": "9048",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.456
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d4_4096_01",
+      "family": "multi_overwrite_d4",
+      "len": 4096,
+      "queries": [
+        {
+          "query_id": "ow_d4_4096_1_mod0",
+          "role": "modified",
+          "depth": 4,
+          "len": 4096,
+          "pred": "8776",
+          "gold": "8776",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.425
+        },
+        {
+          "query_id": "ow_d4_4096_1_mod1",
+          "role": "modified",
+          "depth": 4,
+          "len": 4096,
+          "pred": "6932",
+          "gold": "1293",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 2,
+          "gen_toks": 5,
+          "dt_s": 1.428
+        },
+        {
+          "query_id": "ow_d4_4096_1_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "4100",
+          "gold": "4100",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.446
+        },
+        {
+          "query_id": "ow_d4_4096_1_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "4116",
+          "gold": "4116",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.426
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d6_4096_00",
+      "family": "multi_overwrite_d6",
+      "len": 4096,
+      "queries": [
+        {
+          "query_id": "ow_d6_4096_0_mod0",
+          "role": "modified",
+          "depth": 6,
+          "len": 4096,
+          "pred": "7309",
+          "gold": "6296",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 2,
+          "gen_toks": 5,
+          "dt_s": 1.486
+        },
+        {
+          "query_id": "ow_d6_4096_0_mod1",
+          "role": "modified",
+          "depth": 6,
+          "len": 4096,
+          "pred": "4835",
+          "gold": "9699",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 4,
+          "gen_toks": 5,
+          "dt_s": 1.493
+        },
+        {
+          "query_id": "ow_d6_4096_0_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "5491",
+          "gold": "5491",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.485
+        },
+        {
+          "query_id": "ow_d6_4096_0_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "7731",
+          "gold": "7731",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.487
+        }
+      ]
+    },
+    {
+      "prompt_id": "ow_d6_4096_01",
+      "family": "multi_overwrite_d6",
+      "len": 4096,
+      "queries": [
+        {
+          "query_id": "ow_d6_4096_1_mod0",
+          "role": "modified",
+          "depth": 6,
+          "len": 4096,
+          "pred": "9122",
+          "gold": "1288",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 1,
+          "gen_toks": 5,
+          "dt_s": 1.481
+        },
+        {
+          "query_id": "ow_d6_4096_1_mod1",
+          "role": "modified",
+          "depth": 6,
+          "len": 4096,
+          "pred": "6299",
+          "gold": "6873",
+          "ok": false,
+          "stale_intrusion": true,
+          "cross_key_bleed": false,
+          "stale_index": 1,
+          "gen_toks": 5,
+          "dt_s": 1.479
+        },
+        {
+          "query_id": "ow_d6_4096_1_unaff0",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "8331",
+          "gold": "8331",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.513
+        },
+        {
+          "query_id": "ow_d6_4096_1_unaff1",
+          "role": "unaffected",
+          "depth": 1,
+          "len": 4096,
+          "pred": "6670",
+          "gold": "6670",
+          "ok": true,
+          "stale_intrusion": false,
+          "cross_key_bleed": false,
+          "stale_index": null,
+          "gen_toks": 5,
+          "dt_s": 1.48
+        }
+      ]
+    }
+  ]
+}
