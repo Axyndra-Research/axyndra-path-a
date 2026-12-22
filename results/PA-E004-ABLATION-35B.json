@@ -1,0 +1,171 @@
+{
+  "run_id": "PA-E004-ABLATION-35B",
+  "timestamp_utc": "2026-12-22T01:28:36Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "ckpt": "/work/checkpoints/pa_e003_35b_anchor/lora_final.pt",
+  "matrix": "core_3",
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GB10",
+    "total_gib": 121.688,
+    "compute_cap": "12.1",
+    "cuda_visible_devices": null
+  },
+  "elapsed_sec": 6072.08,
+  "arms": {
+    "base_only": {
+      "arm": "base_only",
+      "elapsed_sec": 1876.83,
+      "total_tokens": 32707,
+      "total_tool_calls": 0,
+      "total_escalations": 0,
+      "gsm8k": {
+        "ok": 47,
+        "n": 50,
+        "acc": 0.94,
+        "escalated": 0
+      },
+      "math500_dev": {
+        "ok": 8,
+        "n": 30,
+        "acc": 0.2667,
+        "escalated": 0
+      },
+      "mbpp": {
+        "ok": 23,
+        "n": 25,
+        "acc": 0.92,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 35,
+        "n": 35,
+        "acc": 1.0,
+        "repaired": 0
+      },
+      "overwrite": {
+        "lead4_ok": 30,
+        "strict_ok": 47,
+        "n": 56,
+        "acc": 0.5357,
+        "tx_memory_hits": 0,
+        "by_depth": {
+          "1": "22/32 (0.688)",
+          "2": "5/8 (0.625)",
+          "4": "2/8 (0.250)",
+          "6": "1/8 (0.125)"
+        }
+      },
+      "peak_vram_gib": 56.9781,
+      "hotpot_rag_dev": {
+        "ok": 29,
+        "n": 50,
+        "acc": 0.58,
+        "avg_ctx_tokens": 480.2
+      }
+    },
+    "tier_a_rlvr_only": {
+      "arm": "tier_a_rlvr_only",
+      "elapsed_sec": 1864.72,
+      "total_tokens": 32078,
+      "total_tool_calls": 0,
+      "total_escalations": 0,
+      "gsm8k": {
+        "ok": 46,
+        "n": 50,
+        "acc": 0.92,
+        "escalated": 0
+      },
+      "math500_dev": {
+        "ok": 9,
+        "n": 30,
+        "acc": 0.3,
+        "escalated": 0
+      },
+      "mbpp": {
+        "ok": 23,
+        "n": 25,
+        "acc": 0.92,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 34,
+        "n": 35,
+        "acc": 0.9714,
+        "repaired": 0
+      },
+      "overwrite": {
+        "lead4_ok": 32,
+        "strict_ok": 46,
+        "n": 56,
+        "acc": 0.5714,
+        "tx_memory_hits": 0,
+        "by_depth": {
+          "1": "21/32 (0.656)",
+          "2": "8/8 (1.000)",
+          "4": "3/8 (0.375)",
+          "6": "0/8 (0.000)"
+        }
+      },
+      "peak_vram_gib": 56.9781,
+      "hotpot_rag_dev": {
+        "ok": 26,
+        "n": 50,
+        "acc": 0.52,
+        "avg_ctx_tokens": 480.2
+      }
+    },
+    "full_stack": {
+      "arm": "full_stack",
+      "elapsed_sec": 1983.1,
+      "total_tokens": 37188,
+      "total_tool_calls": 188,
+      "total_escalations": 79,
+      "gsm8k": {
+        "ok": 49,
+        "n": 50,
+        "acc": 0.98,
+        "escalated": 4
+      },
+      "math500_dev": {
+        "ok": 15,
+        "n": 30,
+        "acc": 0.5,
+        "escalated": 17
+      },
+      "mbpp": {
+        "ok": 25,
+        "n": 25,
+        "acc": 1.0,
+        "repaired": 2
+      },
+      "humaneval": {
+        "ok": 34,
+        "n": 35,
+        "acc": 0.9714,
+        "repaired": 0
+      },
+      "overwrite": {
+        "lead4_ok": 56,
+        "strict_ok": 56,
+        "n": 56,
+        "acc": 1.0,
+        "tx_memory_hits": 56,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "8/8 (1.000)",
+          "4": "8/8 (1.000)",
+          "6": "8/8 (1.000)"
+        }
+      },
+      "peak_vram_gib": 56.9781,
+      "hotpot_rag_dev": {
+        "ok": 31,
+        "n": 50,
+        "acc": 0.62,
+        "avg_ctx_tokens": 474.5
+      }
+    }
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}

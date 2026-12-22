@@ -1,0 +1,105 @@
+{
+  "run_id": "PA-E004B-RAG-BGE-4B-4090",
+  "timestamp_utc": "2026-12-21T22:37:39Z",
+  "model": "Qwen/Qwen3-4B",
+  "ckpt": "C:\\Users\\chris\\Desktop\\Axyndra Research\\axyndra-path-a\\checkpoints\\pa_e001_v3_anchor\\lora_final.pt",
+  "token_budget": 512,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 4090",
+    "total_gib": 23.988,
+    "compute_cap": "8.9",
+    "cuda_visible_devices": "1"
+  },
+  "vram": {
+    "alloc_gib": 7.6234,
+    "peak_alloc_gib": 7.8543,
+    "reserved_gib": 8.0527
+  },
+  "elapsed_sec": 194.71,
+  "datasets": {
+    "hotpotqa_val50": {
+      "raw_truncate": {
+        "n": 50,
+        "qa_ok": 19,
+        "qa_acc": 0.38,
+        "gold_title_recall": 0.41,
+        "all_gold_hops_hit": 5,
+        "all_gold_hops_hit_rate": 0.1,
+        "avg_ctx_tokens": 480.1,
+        "avg_pack_ms": 3.04,
+        "embedder_used": "BAAI/bge-small-en-v1.5",
+        "engine": "raw_truncate",
+        "elapsed_sec": 29.59
+      },
+      "bge_greedy_no_debias": {
+        "n": 50,
+        "qa_ok": 33,
+        "qa_acc": 0.66,
+        "gold_title_recall": 0.83,
+        "all_gold_hops_hit": 34,
+        "all_gold_hops_hit_rate": 0.68,
+        "avg_ctx_tokens": 478.6,
+        "avg_pack_ms": 10.42,
+        "embedder_used": "BAAI/bge-small-en-v1.5",
+        "engine": "exact_milp",
+        "elapsed_sec": 20.22
+      },
+      "axyndra_opt_qkp_debiased": {
+        "n": 50,
+        "qa_ok": 32,
+        "qa_acc": 0.64,
+        "gold_title_recall": 0.89,
+        "all_gold_hops_hit": 39,
+        "all_gold_hops_hit_rate": 0.78,
+        "avg_ctx_tokens": 472.6,
+        "avg_pack_ms": 8.91,
+        "embedder_used": "BAAI/bge-small-en-v1.5",
+        "engine": "debiased_qkp_exact_milp",
+        "elapsed_sec": 20.2
+      }
+    },
+    "2wikimultihopqa_val50": {
+      "raw_truncate": {
+        "n": 50,
+        "qa_ok": 20,
+        "qa_acc": 0.4,
+        "gold_title_recall": 0.595,
+        "all_gold_hops_hit": 15,
+        "all_gold_hops_hit_rate": 0.3,
+        "avg_ctx_tokens": 457.3,
+        "avg_pack_ms": 2.05,
+        "embedder_used": "BAAI/bge-small-en-v1.5",
+        "engine": "raw_truncate",
+        "elapsed_sec": 34.4
+      },
+      "bge_greedy_no_debias": {
+        "n": 50,
+        "qa_ok": 24,
+        "qa_acc": 0.48,
+        "gold_title_recall": 0.675,
+        "all_gold_hops_hit": 18,
+        "all_gold_hops_hit_rate": 0.36,
+        "avg_ctx_tokens": 455.1,
+        "avg_pack_ms": 7.52,
+        "embedder_used": "BAAI/bge-small-en-v1.5",
+        "engine": "exact_milp",
+        "elapsed_sec": 28.72
+      },
+      "axyndra_opt_qkp_debiased": {
+        "n": 50,
+        "qa_ok": 27,
+        "qa_acc": 0.54,
+        "gold_title_recall": 0.75,
+        "all_gold_hops_hit": 23,
+        "all_gold_hops_hit_rate": 0.46,
+        "avg_ctx_tokens": 479.3,
+        "avg_pack_ms": 7.91,
+        "embedder_used": "BAAI/bge-small-en-v1.5",
+        "engine": "debiased_qkp_exact_milp",
+        "elapsed_sec": 29.17
+      }
+    }
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}

@@ -1,0 +1,78 @@
+{
+  "run_id": "PA-E003-RLVR-35B-ANCHOR",
+  "timestamp_utc": "2026-12-21T23:37:39Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "delta_w_frob": 0.28881,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GB10",
+    "total_gib": 121.688,
+    "compute_cap": "12.1",
+    "cuda_visible_devices": null
+  },
+  "vram": {
+    "alloc_gib": 55.2804,
+    "peak_alloc_gib": 58.7185,
+    "reserved_gib": 67.8164
+  },
+  "elapsed_sec": 1677.52,
+  "decode_tok_s_avg": 19.41,
+  "retention": {
+    "mean_nll": 1.52145,
+    "mean_kl_vs_base": 0.019693,
+    "max_kl_vs_base": 0.047324
+  },
+  "wikitext2_ppl": 12.1408,
+  "gsm8k": {
+    "ok": 46,
+    "n": 50,
+    "acc": 0.92,
+    "trunc": 4
+  },
+  "math500_dev": {
+    "ok": 9,
+    "n": 30,
+    "acc": 0.3,
+    "trunc": 17
+  },
+  "mbpp": {
+    "ok": 23,
+    "n": 25,
+    "acc": 0.92
+  },
+  "humaneval": {
+    "ok": 34,
+    "n": 35,
+    "acc": 0.9714
+  },
+  "overwrite_ledger": {
+    "lead4_ok": 32,
+    "strict_ok": 46,
+    "n": 56,
+    "acc": 0.5714,
+    "by_depth": {
+      "1": "21/32 (0.656)",
+      "2": "8/8 (1.000)",
+      "4": "3/8 (0.375)",
+      "6": "0/8 (0.000)"
+    },
+    "stale_intrusion_on_modified": "1/24",
+    "bleed_on_unaffected": "0/24"
+  },
+  "extra": {
+    "train_summary": {
+      "elapsed_sec": 3022.26,
+      "n_attempts": 111,
+      "n_updated": 40,
+      "n_skipped": 71,
+      "non_skip_rate": 0.3604,
+      "mean_k3_kl": 0.012704,
+      "mean_anchor_kl": 0.02272,
+      "final_delta_w_frob": 0.28881,
+      "stopped_early": false,
+      "stop_reason": "",
+      "peak_vram_gib": 58.718
+    }
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}

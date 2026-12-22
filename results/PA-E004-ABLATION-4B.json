@@ -1,0 +1,375 @@
+{
+  "run_id": "PA-E004-ABLATION-4B",
+  "timestamp_utc": "2026-12-21T23:52:36Z",
+  "model": "Qwen/Qwen3-4B",
+  "ckpt": "/work/checkpoints/pa_e001_v3_anchor/lora_final.pt",
+  "matrix": "full_7",
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "total_gib": 23.559,
+    "compute_cap": "8.6",
+    "cuda_visible_devices": null
+  },
+  "elapsed_sec": 4930.44,
+  "arms": {
+    "base_only": {
+      "arm": "base_only",
+      "elapsed_sec": 505.0,
+      "total_tokens": 34516,
+      "total_tool_calls": 0,
+      "total_escalations": 0,
+      "gsm8k": {
+        "ok": 44,
+        "n": 50,
+        "acc": 0.88,
+        "escalated": 0
+      },
+      "math500_dev": {
+        "ok": 8,
+        "n": 30,
+        "acc": 0.2667,
+        "escalated": 0
+      },
+      "mbpp": {
+        "ok": 18,
+        "n": 25,
+        "acc": 0.72,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 30,
+        "n": 35,
+        "acc": 0.8571,
+        "repaired": 0
+      },
+      "overwrite": {
+        "lead4_ok": 45,
+        "strict_ok": 45,
+        "n": 56,
+        "acc": 0.8036,
+        "tx_memory_hits": 0,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "6/8 (0.750)",
+          "4": "5/8 (0.625)",
+          "6": "2/8 (0.250)"
+        }
+      },
+      "peak_vram_gib": 8.5572,
+      "hotpot_rag_dev": {
+        "ok": 19,
+        "n": 50,
+        "acc": 0.38,
+        "avg_ctx_tokens": 480.1
+      }
+    },
+    "tier_a_rlvr_only": {
+      "arm": "tier_a_rlvr_only",
+      "elapsed_sec": 722.76,
+      "total_tokens": 34279,
+      "total_tool_calls": 0,
+      "total_escalations": 0,
+      "gsm8k": {
+        "ok": 45,
+        "n": 50,
+        "acc": 0.9,
+        "escalated": 0
+      },
+      "math500_dev": {
+        "ok": 9,
+        "n": 30,
+        "acc": 0.3,
+        "escalated": 0
+      },
+      "mbpp": {
+        "ok": 21,
+        "n": 25,
+        "acc": 0.84,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 30,
+        "n": 35,
+        "acc": 0.8571,
+        "repaired": 0
+      },
+      "overwrite": {
+        "lead4_ok": 45,
+        "strict_ok": 45,
+        "n": 56,
+        "acc": 0.8036,
+        "tx_memory_hits": 0,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "6/8 (0.750)",
+          "4": "5/8 (0.625)",
+          "6": "2/8 (0.250)"
+        }
+      },
+      "peak_vram_gib": 8.9198,
+      "hotpot_rag_dev": {
+        "ok": 19,
+        "n": 50,
+        "acc": 0.38,
+        "avg_ctx_tokens": 480.1
+      }
+    },
+    "full_stack": {
+      "arm": "full_stack",
+      "elapsed_sec": 825.03,
+      "total_tokens": 39744,
+      "total_tool_calls": 195,
+      "total_escalations": 82,
+      "gsm8k": {
+        "ok": 48,
+        "n": 50,
+        "acc": 0.96,
+        "escalated": 5
+      },
+      "math500_dev": {
+        "ok": 14,
+        "n": 30,
+        "acc": 0.4667,
+        "escalated": 19
+      },
+      "mbpp": {
+        "ok": 21,
+        "n": 25,
+        "acc": 0.84,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 32,
+        "n": 35,
+        "acc": 0.9143,
+        "repaired": 2
+      },
+      "overwrite": {
+        "lead4_ok": 56,
+        "strict_ok": 56,
+        "n": 56,
+        "acc": 1.0,
+        "tx_memory_hits": 56,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "8/8 (1.000)",
+          "4": "8/8 (1.000)",
+          "6": "8/8 (1.000)"
+        }
+      },
+      "peak_vram_gib": 8.9198,
+      "hotpot_rag_dev": {
+        "ok": 29,
+        "n": 50,
+        "acc": 0.58,
+        "avg_ctx_tokens": 474.5
+      }
+    },
+    "loo_no_rlvr": {
+      "arm": "loo_no_rlvr",
+      "elapsed_sec": 570.68,
+      "total_tokens": 40706,
+      "total_tool_calls": 200,
+      "total_escalations": 84,
+      "gsm8k": {
+        "ok": 48,
+        "n": 50,
+        "acc": 0.96,
+        "escalated": 5
+      },
+      "math500_dev": {
+        "ok": 13,
+        "n": 30,
+        "acc": 0.4333,
+        "escalated": 19
+      },
+      "mbpp": {
+        "ok": 20,
+        "n": 25,
+        "acc": 0.8,
+        "repaired": 2
+      },
+      "humaneval": {
+        "ok": 32,
+        "n": 35,
+        "acc": 0.9143,
+        "repaired": 2
+      },
+      "overwrite": {
+        "lead4_ok": 56,
+        "strict_ok": 56,
+        "n": 56,
+        "acc": 1.0,
+        "tx_memory_hits": 56,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "8/8 (1.000)",
+          "4": "8/8 (1.000)",
+          "6": "8/8 (1.000)"
+        }
+      },
+      "peak_vram_gib": 8.9198,
+      "hotpot_rag_dev": {
+        "ok": 29,
+        "n": 50,
+        "acc": 0.58,
+        "avg_ctx_tokens": 474.5
+      }
+    },
+    "loo_no_txmem": {
+      "arm": "loo_no_txmem",
+      "elapsed_sec": 832.38,
+      "total_tokens": 40024,
+      "total_tool_calls": 139,
+      "total_escalations": 26,
+      "gsm8k": {
+        "ok": 48,
+        "n": 50,
+        "acc": 0.96,
+        "escalated": 5
+      },
+      "math500_dev": {
+        "ok": 14,
+        "n": 30,
+        "acc": 0.4667,
+        "escalated": 19
+      },
+      "mbpp": {
+        "ok": 21,
+        "n": 25,
+        "acc": 0.84,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 32,
+        "n": 35,
+        "acc": 0.9143,
+        "repaired": 2
+      },
+      "overwrite": {
+        "lead4_ok": 45,
+        "strict_ok": 45,
+        "n": 56,
+        "acc": 0.8036,
+        "tx_memory_hits": 0,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "6/8 (0.750)",
+          "4": "5/8 (0.625)",
+          "6": "2/8 (0.250)"
+        }
+      },
+      "peak_vram_gib": 8.9198,
+      "hotpot_rag_dev": {
+        "ok": 29,
+        "n": 50,
+        "acc": 0.58,
+        "avg_ctx_tokens": 474.5
+      }
+    },
+    "loo_no_code_repair": {
+      "arm": "loo_no_code_repair",
+      "elapsed_sec": 774.23,
+      "total_tokens": 38849,
+      "total_tool_calls": 130,
+      "total_escalations": 80,
+      "gsm8k": {
+        "ok": 48,
+        "n": 50,
+        "acc": 0.96,
+        "escalated": 5
+      },
+      "math500_dev": {
+        "ok": 14,
+        "n": 30,
+        "acc": 0.4667,
+        "escalated": 19
+      },
+      "mbpp": {
+        "ok": 21,
+        "n": 25,
+        "acc": 0.84,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 30,
+        "n": 35,
+        "acc": 0.8571,
+        "repaired": 0
+      },
+      "overwrite": {
+        "lead4_ok": 56,
+        "strict_ok": 56,
+        "n": 56,
+        "acc": 1.0,
+        "tx_memory_hits": 56,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "8/8 (1.000)",
+          "4": "8/8 (1.000)",
+          "6": "8/8 (1.000)"
+        }
+      },
+      "peak_vram_gib": 8.9198,
+      "hotpot_rag_dev": {
+        "ok": 29,
+        "n": 50,
+        "acc": 0.58,
+        "avg_ctx_tokens": 474.5
+      }
+    },
+    "loo_no_math_esc": {
+      "arm": "loo_no_math_esc",
+      "elapsed_sec": 691.67,
+      "total_tokens": 34832,
+      "total_tool_calls": 171,
+      "total_escalations": 58,
+      "gsm8k": {
+        "ok": 45,
+        "n": 50,
+        "acc": 0.9,
+        "escalated": 0
+      },
+      "math500_dev": {
+        "ok": 9,
+        "n": 30,
+        "acc": 0.3,
+        "escalated": 0
+      },
+      "mbpp": {
+        "ok": 21,
+        "n": 25,
+        "acc": 0.84,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 32,
+        "n": 35,
+        "acc": 0.9143,
+        "repaired": 2
+      },
+      "overwrite": {
+        "lead4_ok": 56,
+        "strict_ok": 56,
+        "n": 56,
+        "acc": 1.0,
+        "tx_memory_hits": 56,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "8/8 (1.000)",
+          "4": "8/8 (1.000)",
+          "6": "8/8 (1.000)"
+        }
+      },
+      "peak_vram_gib": 8.9198,
+      "hotpot_rag_dev": {
+        "ok": 29,
+        "n": 50,
+        "acc": 0.58,
+        "avg_ctx_tokens": 474.5
+      }
+    }
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}

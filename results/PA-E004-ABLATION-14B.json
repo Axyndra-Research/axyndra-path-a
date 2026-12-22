@@ -1,0 +1,171 @@
+{
+  "run_id": "PA-E004-ABLATION-14B",
+  "timestamp_utc": "2026-12-22T00:36:47Z",
+  "model": "Qwen/Qwen3-14B",
+  "ckpt": "/work/checkpoints/pa_e002_14b_anchor/lora_final.pt",
+  "matrix": "core_3",
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "total_gib": 23.559,
+    "compute_cap": "8.6",
+    "cuda_visible_devices": null
+  },
+  "elapsed_sec": 2626.8,
+  "arms": {
+    "base_only": {
+      "arm": "base_only",
+      "elapsed_sec": 676.66,
+      "total_tokens": 32354,
+      "total_tool_calls": 0,
+      "total_escalations": 0,
+      "gsm8k": {
+        "ok": 44,
+        "n": 50,
+        "acc": 0.88,
+        "escalated": 0
+      },
+      "math500_dev": {
+        "ok": 11,
+        "n": 30,
+        "acc": 0.3667,
+        "escalated": 0
+      },
+      "mbpp": {
+        "ok": 23,
+        "n": 25,
+        "acc": 0.92,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 33,
+        "n": 35,
+        "acc": 0.9429,
+        "repaired": 0
+      },
+      "overwrite": {
+        "lead4_ok": 53,
+        "strict_ok": 53,
+        "n": 56,
+        "acc": 0.9464,
+        "tx_memory_hits": 0,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "8/8 (1.000)",
+          "4": "8/8 (1.000)",
+          "6": "5/8 (0.625)"
+        }
+      },
+      "peak_vram_gib": 10.8025,
+      "hotpot_rag_dev": {
+        "ok": 23,
+        "n": 50,
+        "acc": 0.46,
+        "avg_ctx_tokens": 480.1
+      }
+    },
+    "tier_a_rlvr_only": {
+      "arm": "tier_a_rlvr_only",
+      "elapsed_sec": 907.26,
+      "total_tokens": 32162,
+      "total_tool_calls": 0,
+      "total_escalations": 0,
+      "gsm8k": {
+        "ok": 44,
+        "n": 50,
+        "acc": 0.88,
+        "escalated": 0
+      },
+      "math500_dev": {
+        "ok": 11,
+        "n": 30,
+        "acc": 0.3667,
+        "escalated": 0
+      },
+      "mbpp": {
+        "ok": 23,
+        "n": 25,
+        "acc": 0.92,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 33,
+        "n": 35,
+        "acc": 0.9429,
+        "repaired": 0
+      },
+      "overwrite": {
+        "lead4_ok": 53,
+        "strict_ok": 53,
+        "n": 56,
+        "acc": 0.9464,
+        "tx_memory_hits": 0,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "8/8 (1.000)",
+          "4": "8/8 (1.000)",
+          "6": "5/8 (0.625)"
+        }
+      },
+      "peak_vram_gib": 11.427,
+      "hotpot_rag_dev": {
+        "ok": 22,
+        "n": 50,
+        "acc": 0.44,
+        "avg_ctx_tokens": 480.1
+      }
+    },
+    "full_stack": {
+      "arm": "full_stack",
+      "elapsed_sec": 993.23,
+      "total_tokens": 37507,
+      "total_tool_calls": 189,
+      "total_escalations": 78,
+      "gsm8k": {
+        "ok": 48,
+        "n": 50,
+        "acc": 0.96,
+        "escalated": 5
+      },
+      "math500_dev": {
+        "ok": 14,
+        "n": 30,
+        "acc": 0.4667,
+        "escalated": 17
+      },
+      "mbpp": {
+        "ok": 23,
+        "n": 25,
+        "acc": 0.92,
+        "repaired": 0
+      },
+      "humaneval": {
+        "ok": 33,
+        "n": 35,
+        "acc": 0.9429,
+        "repaired": 0
+      },
+      "overwrite": {
+        "lead4_ok": 56,
+        "strict_ok": 56,
+        "n": 56,
+        "acc": 1.0,
+        "tx_memory_hits": 56,
+        "by_depth": {
+          "1": "32/32 (1.000)",
+          "2": "8/8 (1.000)",
+          "4": "8/8 (1.000)",
+          "6": "8/8 (1.000)"
+        }
+      },
+      "peak_vram_gib": 11.427,
+      "hotpot_rag_dev": {
+        "ok": 30,
+        "n": 50,
+        "acc": 0.6,
+        "avg_ctx_tokens": 474.5
+      }
+    }
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}

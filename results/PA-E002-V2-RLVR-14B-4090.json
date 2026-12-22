@@ -1,0 +1,96 @@
+{
+  "run_id": "PA-E002-V2-RLVR-14B-4090",
+  "timestamp_utc": "2026-12-22T00:36:41Z",
+  "model": "Qwen/Qwen3-14B",
+  "ckpt": "checkpoints/pa_e002_v2_14b_4090/lora_final.pt",
+  "ckpt_meta": {
+    "run_id": "PA-E002-V2-RLVR-14B-4090",
+    "model": "Qwen/Qwen3-14B",
+    "n_updated": 40,
+    "n_skipped": 74,
+    "n_attempts": 114,
+    "delta_w_frob": 1.1860198496825463,
+    "stopped_early": false,
+    "stop_reason": "",
+    "config": {
+      "target_updates": 40,
+      "max_attempts": 120,
+      "group_size": 6,
+      "lr": 4e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "beta_kl": 0.04,
+      "beta_anchor": 0.1,
+      "n_anchors_per_step": 2,
+      "anchor_topk": 64,
+      "max_grad_norm": 1.0,
+      "eval_every_updates": 20,
+      "max_heldout_kl": 0.03,
+      "seed": 20261221,
+      "p_math_l35": 0.6,
+      "p_mbpp": 0.3,
+      "p_overwrite": 0.0,
+      "p_gsm8k": 0.1
+    }
+  },
+  "delta_w_frob": 1.18602,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 4090",
+    "total_gib": 23.988,
+    "compute_cap": "8.9",
+    "cuda_visible_devices": "1"
+  },
+  "vram": {
+    "alloc_gib": 9.5376,
+    "peak_alloc_gib": 17.3795,
+    "reserved_gib": 24.7207
+  },
+  "elapsed_sec": 2806.44,
+  "decode_tok_s_avg": 12.45,
+  "retention": {
+    "mean_nll": 2.88629,
+    "mean_kl_vs_base": 0.000689,
+    "max_kl_vs_base": 0.002085
+  },
+  "wikitext2_ppl": 16.0311,
+  "gsm8k": {
+    "ok": 45,
+    "n": 50,
+    "acc": 0.9,
+    "trunc": 4
+  },
+  "math500_dev": {
+    "ok": 10,
+    "n": 30,
+    "acc": 0.3333,
+    "trunc": 18
+  },
+  "mbpp": {
+    "ok": 23,
+    "n": 25,
+    "acc": 0.92
+  },
+  "humaneval": {
+    "ok": 33,
+    "n": 35,
+    "acc": 0.9429
+  },
+  "overwrite_ledger": {
+    "lead4_ok": 53,
+    "strict_ok": 53,
+    "n": 56,
+    "acc": 0.9464,
+    "by_depth": {
+      "1": "32/32 (1.000)",
+      "2": "8/8 (1.000)",
+      "4": "8/8 (1.000)",
+      "6": "5/8 (0.625)"
+    },
+    "stale_intrusion_on_modified": "3/24",
+    "bleed_on_unaffected": "0/24"
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}

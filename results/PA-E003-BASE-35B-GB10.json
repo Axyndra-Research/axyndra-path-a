@@ -1,0 +1,67 @@
+{
+  "run_id": "PA-E003-BASE-35B-GB10",
+  "timestamp_utc": "2026-12-21T22:19:13Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "delta_w_frob": 0.0,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GB10",
+    "total_gib": 121.688,
+    "compute_cap": "12.1",
+    "cuda_visible_devices": null
+  },
+  "vram": {
+    "alloc_gib": 55.2491,
+    "peak_alloc_gib": 56.9801,
+    "reserved_gib": 62.4004
+  },
+  "elapsed_sec": 1676.02,
+  "decode_tok_s_avg": 19.43,
+  "retention": {
+    "mean_nll": 1.534,
+    "mean_kl_vs_base": 0.0,
+    "max_kl_vs_base": 0.0
+  },
+  "wikitext2_ppl": 12.2054,
+  "gsm8k": {
+    "ok": 47,
+    "n": 50,
+    "acc": 0.94,
+    "trunc": 2
+  },
+  "math500_dev": {
+    "ok": 8,
+    "n": 30,
+    "acc": 0.2667,
+    "trunc": 18
+  },
+  "mbpp": {
+    "ok": 23,
+    "n": 25,
+    "acc": 0.92
+  },
+  "humaneval": {
+    "ok": 35,
+    "n": 35,
+    "acc": 1.0
+  },
+  "overwrite_ledger": {
+    "lead4_ok": 30,
+    "strict_ok": 47,
+    "n": 56,
+    "acc": 0.5357,
+    "by_depth": {
+      "1": "22/32 (0.688)",
+      "2": "5/8 (0.625)",
+      "4": "2/8 (0.250)",
+      "6": "1/8 (0.125)"
+    },
+    "stale_intrusion_on_modified": "1/24",
+    "bleed_on_unaffected": "0/24"
+  },
+  "extra": {
+    "mode": "frozen_base_lora_disabled",
+    "safe_bmm_patch": true
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}

@@ -1,0 +1,96 @@
+{
+  "run_id": "PA-E001-V3-CTRL-4B-NOANCHOR",
+  "timestamp_utc": "2026-12-21T21:34:55Z",
+  "model": "Qwen/Qwen3-4B",
+  "ckpt": "/work/checkpoints/pa_e001_v3_noanchor/lora_final.pt",
+  "ckpt_meta": {
+    "run_id": "PA-E001-V3-CTRL-4B-NOANCHOR",
+    "model": "Qwen/Qwen3-4B",
+    "n_updated": 80,
+    "n_skipped": 128,
+    "n_attempts": 208,
+    "delta_w_frob": 0.8983654166895189,
+    "stopped_early": false,
+    "stop_reason": "",
+    "config": {
+      "target_updates": 80,
+      "max_attempts": 240,
+      "group_size": 8,
+      "lr": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "beta_kl": 0.04,
+      "beta_anchor": 0.0,
+      "n_anchors_per_step": 2,
+      "anchor_topk": 64,
+      "max_grad_norm": 1.0,
+      "eval_every_updates": 20,
+      "max_heldout_kl": 0.03,
+      "seed": 20261221,
+      "p_math_l35": 0.6,
+      "p_mbpp": 0.3,
+      "p_overwrite": 0.0,
+      "p_gsm8k": 0.1
+    }
+  },
+  "delta_w_frob": 0.89837,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GB10",
+    "total_gib": 121.688,
+    "compute_cap": "12.1",
+    "cuda_visible_devices": null
+  },
+  "vram": {
+    "alloc_gib": 7.6467,
+    "peak_alloc_gib": 8.9432,
+    "reserved_gib": 9.5723
+  },
+  "elapsed_sec": 1790.32,
+  "decode_tok_s_avg": 18.76,
+  "retention": {
+    "mean_nll": 3.82611,
+    "mean_kl_vs_base": 0.006296,
+    "max_kl_vs_base": 0.022751
+  },
+  "wikitext2_ppl": 25.7434,
+  "gsm8k": {
+    "ok": 47,
+    "n": 50,
+    "acc": 0.94,
+    "trunc": 2
+  },
+  "math500_dev": {
+    "ok": 11,
+    "n": 30,
+    "acc": 0.3667,
+    "trunc": 18
+  },
+  "mbpp": {
+    "ok": 20,
+    "n": 25,
+    "acc": 0.8
+  },
+  "humaneval": {
+    "ok": 30,
+    "n": 35,
+    "acc": 0.8571
+  },
+  "overwrite_ledger": {
+    "lead4_ok": 46,
+    "strict_ok": 46,
+    "n": 56,
+    "acc": 0.8214,
+    "by_depth": {
+      "1": "32/32 (1.000)",
+      "2": "7/8 (0.875)",
+      "4": "5/8 (0.625)",
+      "6": "2/8 (0.250)"
+    },
+    "stale_intrusion_on_modified": "10/24",
+    "bleed_on_unaffected": "0/24"
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}
