@@ -165,3 +165,71 @@ def load_lora_checkpoint(
             m.lora_A.copy_(entry["lora_A"].to(device=m.lora_A.device, dtype=m.lora_A.dtype))
             m.lora_B.copy_(entry["lora_B"].to(device=m.lora_B.device, dtype=m.lora_B.dtype))
     return dict(ckpt.get("meta", {}))
+
+
+@torch.no_grad()
+def merge_lora_weights(
+    model: nn.Module,
+    lora_mods: Iterable[LoRALinear],
+    *,
+    strict: bool = False,
+) -> int:
+    """Merge dense floating-point `LoRALinear` deltas directly into `base.weight` for 0% runtime overhead.
+
+    Skips quantized (`Linear4bit`, `Linear8bitLt`, `FP8Linear`) layers cleanly unless `strict=True`.
+    After merging, each merged wrapper sets `enabled = False` so repeated forward passes incur zero
+    extra matmul overhead while keeping `lora_A`/`lora_B` intact if unmerge/inspection is desired.
+    """
+    merged = 0
+    for m in lora_mods:
+        base = m.base
+        if type(base) is not nn.Linear or not hasattr(base, "weight"):
+            if strict:
+                raise TypeError(f"Cannot merge LoRA into non-dense layer {type(base).__name__}")
+            continue
+        if base.weight.dtype not in (torch.float16, torch.bfloat16, torch.float32):
+            if strict:
+                raise TypeError(f"Cannot merge LoRA into dtype {base.weight.dtype}")
+            continue
+        delta = (m.lora_B.detach().float() @ m.lora_A.detach().float()) * float(m.scaling)
+        base.weight.data.add_(delta.to(device=base.weight.device, dtype=base.weight.dtype))
+        m.enabled = False
+        merged += 1
+    _ = model
+    return merged
+
+
+@torch.no_grad()
+def unmerge_lora_weights(lora_mods: Iterable[LoRALinear]) -> int:
+    """Exact inverse of `merge_lora_weights` for dense floating-point `LoRALinear` layers."""
+    unmerged = 0
+    for m in lora_mods:
+        base = m.base
+        if type(base) is not nn.Linear or not hasattr(base, "weight"):
+            continue
+        if m.enabled:
+            continue
+        if base.weight.dtype not in (torch.float16, torch.bfloat16, torch.float32):
+            continue
+        delta = (m.lora_B.detach().float() @ m.lora_A.detach().float()) * float(m.scaling)
+        base.weight.data.sub_(delta.to(device=base.weight.device, dtype=base.weight.dtype))
+        m.enabled = True
+        unmerged += 1
+    return unmerged
+
+
+def unwrap_merged_lora(model: nn.Module) -> int:
+    """Replace disabled/merged `LoRALinear` wrappers with bare `mod.base` modules to eliminate Python dispatch overhead."""
+    replaced = 0
+
+    def _rec(parent: nn.Module) -> None:
+        nonlocal replaced
+        for name, child in list(parent.named_children()):
+            if isinstance(child, LoRALinear) and not child.enabled:
+                setattr(parent, name, child.base)
+                replaced += 1
+            else:
+                _rec(child)
+
+    _rec(model)
+    return replaced

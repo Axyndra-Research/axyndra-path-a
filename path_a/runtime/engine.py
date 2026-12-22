@@ -26,7 +26,12 @@ from path_a.eval.harness import (
     greedy_generate,
 )
 from path_a.rlvr.lora import LoRALinear, lora_disabled
-from path_a.runtime.code_tool import solve_math_with_escalation, verify_and_repair_code
+from path_a.runtime.arc_solver import solve_arc_with_program_synthesis
+from path_a.runtime.code_tool import (
+    solve_math_with_escalation,
+    synthesize_self_tests,
+    verify_and_repair_code,
+)
 from path_a.runtime.rag_packer import PackedRAGContext, pack_context_chunks
 from path_a.runtime.router import AxyndraRouter, RuntimeConfig
 from path_a.runtime.transactional_memory import detect_and_resolve_state_query
@@ -194,19 +199,50 @@ class AxyndraInferEngine:
 
         # 3. Neural forward pass (respecting `use_tier_a_rlvr` toggle via `lora_disabled`)
         with self._adapter_ctx():
+            # Optional executable ARC-AGI-1 program synthesis verified ONLY on public train pairs
+            if task_type == "arc" and self.config.use_arc_program_synthesis:
+                arc_res = solve_arc_with_program_synthesis(
+                    self.model, self.tokenizer, effective_user,
+                    max_attempts=3, max_new_tokens=max(384, max_new_tokens), timeout_s=2.5,
+                    generate_fn=self._generate_raw,
+                )
+                tool_calls += int(arc_res["tool_calls"])
+                total_tokens += int(arc_res["extra_tokens"])
+                if arc_res["used_synthesis"]:
+                    return InferResponse(
+                        text=arc_res["test_output_text"],
+                        extracted_answer=arc_res["test_output_text"],
+                        wall_s=round(time.perf_counter() - t0, 5),
+                        tokens=total_tokens,
+                        escalated=True,
+                        escalation_reason=f"arc_prog_synth:{arc_res['best_n_passed']}/{arc_res['n_train']}",
+                        tool_calls=tool_calls,
+                        kv_mode_used=kv_sel["kv_mode"],
+                        kv_recent_window=kv_sel["recent_window"],
+                        peak_vram_gib=self._peak_vram_gib(),
+                        tx_memory_hit=False,
+                        code_repair_stats=arc_res,
+                    )
+
             full_prompt = format_chat_prompt(self.tokenizer, effective_user) if self.tokenizer is not None else effective_user
             text, n_gen, _ = self._generate_raw(full_prompt, max_new_tokens)
             total_tokens += int(n_gen)
             truncated = int(n_gen) >= int(max_new_tokens)
 
-            # 4. Bounded visible-test code verification + max 1 repair turn
-            if task_type == "code" and self.router.should_escalate_code(visible_tests):
+            # 4. Bounded visible-test (or optional self-test fallback) code verification + max 1 repair turn
+            eff_tests = list(visible_tests or [])
+            if task_type == "code" and not eff_tests and self.config.use_code_repair and self.config.use_self_test_fallback:
+                eff_tests, st_toks = synthesize_self_tests(
+                    self.model, self.tokenizer, effective_user, max_tests=4, generate_fn=self._generate_raw
+                )
+                total_tokens += int(st_toks)
+            if task_type == "code" and self.router.should_escalate_code(eff_tests):
                 rep = verify_and_repair_code(
                     self.model,
                     self.tokenizer,
                     effective_user,
                     text,
-                    list(visible_tests or []),
+                    eff_tests,
                     setup_code=setup_code,
                     max_new_tokens=max_new_tokens,
                     max_repairs=self.config.max_code_repairs,

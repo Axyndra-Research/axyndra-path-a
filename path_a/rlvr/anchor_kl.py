@@ -46,6 +46,7 @@ class CachedTopKAnchor:
     topk_indices: torch.Tensor    # [N_ans, K] int64 on CPU
     topk_probs: torch.Tensor      # [N_ans, K] float32 on CPU
     tail_prob: torch.Tensor       # [N_ans] float32 on CPU
+    base_entropy: float = 3.8     # mean token entropy H(p_base) for entropy-normalized anchor scaling
 
 
 @torch.no_grad()
@@ -71,6 +72,8 @@ def precompute_anchor_topk(
         end = start + len(a_ids)
         ans_logits = out.logits[0, start:end, :].float()  # [N_ans, V]
         probs = F.softmax(ans_logits, dim=-1)
+        log_probs = F.log_softmax(ans_logits, dim=-1)
+        mean_h = float(-(probs * log_probs).sum(dim=-1).mean().item())
         topk_probs, topk_idx = torch.topk(probs, k=min(k, probs.shape[-1]), dim=-1)
         tail = (1.0 - topk_probs.sum(dim=-1)).clamp_min(1e-7)
         ans_pos = torch.arange(start, end, dtype=torch.long)
@@ -81,6 +84,7 @@ def precompute_anchor_topk(
                 topk_indices=topk_idx.detach().cpu(),
                 topk_probs=topk_probs.detach().cpu(),
                 tail_prob=tail.detach().cpu(),
+                base_entropy=max(1e-4, mean_h),
             )
         )
     if was_training:
@@ -94,12 +98,20 @@ def compute_anchor_topk_kl(
     indices: list[int],
     *,
     eps: float = 1e-7,
+    entropy_normalize: bool = False,
+    reference_entropy: float = 3.8,
 ) -> torch.Tensor:
-    """Compute strictly non-negative (K+1)-bin forward KL(p_base || p_theta) across selected anchors."""
+    """Compute strictly non-negative (K+1)-bin forward KL(p_base || p_theta) across selected anchors.
+
+    When `entropy_normalize=True`, scales the KL loss by `reference_entropy / max(0.5, mean_base_entropy)`
+    so lower-entropy larger backbones (14B/35B) receive consistent normalized regularization relative to 4B.
+    """
     device = next(model.parameters()).device
     losses: list[torch.Tensor] = []
+    entropies: list[float] = []
     for i in indices:
         anc = cached_anchors[i % len(cached_anchors)]
+        entropies.append(float(anc.base_entropy))
         inp = anc.input_ids.to(device=device)
         pos = anc.ans_positions.to(device=device)
         tk_idx = anc.topk_indices.to(device=device)
@@ -118,4 +130,9 @@ def compute_anchor_topk_kl(
         kl_tail = tail_base * (torch.log(tail_base.clamp_min(eps)) - torch.log(tail_theta))
         kl_tok = (kl_tk.sum(dim=-1) + kl_tail).clamp_min(0.0)
         losses.append(kl_tok.mean())
-    return torch.stack(losses).mean()
+    kl_mean = torch.stack(losses).mean()
+    if entropy_normalize and entropies:
+        mean_h = sum(entropies) / len(entropies)
+        scale = float(reference_entropy) / max(0.5, mean_h)
+        return kl_mean * scale
+    return kl_mean

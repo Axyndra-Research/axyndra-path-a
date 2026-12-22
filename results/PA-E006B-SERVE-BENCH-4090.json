@@ -1,0 +1,174 @@
+{
+  "run_id": "PA-E006B-SERVE-BENCH-4090",
+  "timestamp_utc": "2026-12-22T05:43:12Z",
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 4090",
+    "total_gib": 23.988,
+    "compute_cap": "8.9",
+    "cuda_visible_devices": "1"
+  },
+  "elapsed_sec": 218.42,
+  "split_hygiene": "synthetic_dev_probes_only_zero_confirmation_access",
+  "merge_stats_4b": {
+    "r": 16,
+    "alpha": 32.0,
+    "n_adapters": 252,
+    "n_merged": 252,
+    "n_unwrapped": 252,
+    "remaining_wrappers": 0,
+    "ckpt_meta": {
+      "run_id": "PA-E001-V3-RLVR-4B-ANCHOR",
+      "model": "Qwen/Qwen3-4B",
+      "n_updated": 80,
+      "n_skipped": 123,
+      "n_attempts": 203,
+      "delta_w_frob": 0.7961907306403795,
+      "stopped_early": false,
+      "stop_reason": "",
+      "config": {
+        "target_updates": 80,
+        "max_attempts": 240,
+        "group_size": 8,
+        "lr": 3e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "beta_kl": 0.04,
+        "beta_anchor": 0.5,
+        "n_anchors_per_step": 2,
+        "anchor_topk": 64,
+        "max_grad_norm": 1.0,
+        "eval_every_updates": 20,
+        "max_heldout_kl": 0.03,
+        "seed": 20261221,
+        "p_math_l35": 0.6,
+        "p_mbpp": 0.3,
+        "p_overwrite": 0.0,
+        "p_gsm8k": 0.1
+      }
+    }
+  },
+  "http_checks": {
+    "health": {
+      "status": "ok",
+      "model": "axyndra-4b-v02"
+    },
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "axyndra-4b-v02",
+          "object": "model",
+          "created": 1797917983,
+          "owned_by": "axyndra"
+        }
+      ]
+    },
+    "probes": {
+      "standard_chat": {
+        "status": 200,
+        "tx_memory_hit": false,
+        "escalated": false,
+        "escalation_reason": "",
+        "tool_calls": 0,
+        "wall_s": 1.79732,
+        "tokens": 31,
+        "extracted_answer": "Newton's second law states that the acceleration of an object is directly proportional to the net force acting on it and is inversely proportional to its mass.",
+        "preview": "Newton's second law states that the acceleration of an object is directly proportional to the net force acting on it and is inversely proportional to its mass."
+      },
+      "tx_memory_overwrite": {
+        "status": 200,
+        "tx_memory_hit": true,
+        "escalated": true,
+        "escalation_reason": "tx_memory_exact",
+        "tool_calls": 1,
+        "wall_s": 0.00046,
+        "tokens": 0,
+        "extracted_answer": "7788",
+        "preview": "7788"
+      },
+      "math_escalation": {
+        "status": 200,
+        "tx_memory_hit": false,
+        "escalated": false,
+        "escalation_reason": "",
+        "tool_calls": 0,
+        "wall_s": 5.07577,
+        "tokens": 105,
+        "extracted_answer": "1610",
+        "preview": "We are asked to compute:\n\n$$\n37 \\times 43 + 19\n$$\n\n### Step 1: Multiply 37 and 43\n\nWe can do this directly:\n\n$$\n37 \\times 43 = 1591\n$$\n\n### Step 2: Add 19\n\n$$\n1"
+      },
+      "code_visible_test_repair": {
+        "status": 200,
+        "tx_memory_hit": false,
+        "escalated": false,
+        "escalation_reason": "",
+        "tool_calls": 1,
+        "wall_s": 4.60557,
+        "tokens": 91,
+        "extracted_answer": "Here's the Python function `double_evens(xs)` as requested:\n\n```python\ndef double_evens(xs):\n    return [x * 2 for x in xs if x % 2 == 0]\n```\n\nThis function takes a list `xs` and returns a new list containing each element of `xs` multiplied by 2, but only if the element is even (i.e., `x % 2 == 0`).",
+        "preview": "Here's the Python function `double_evens(xs)` as requested:\n\n```python\ndef double_evens(xs):\n    return [x * 2 for x in xs if x % 2 == 0]\n```\n\nThis function tak"
+      }
+    }
+  },
+  "throughput_4b_bf16_merged_unwrapped": {
+    "eager_bs1": {
+      "ok": true,
+      "batch_size": 1,
+      "n_runs": 5,
+      "total_gen_tokens": 640,
+      "total_sec": 25.3276,
+      "tok_per_s": 25.27,
+      "per_stream_tok_per_s": 25.27,
+      "peak_vram_gib": 7.6627
+    },
+    "static_cache_bs1": {
+      "ok": false,
+      "error": "TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n"
+    },
+    "eager_bs4": {
+      "ok": true,
+      "batch_size": 4,
+      "n_runs": 3,
+      "total_gen_tokens": 1536,
+      "total_sec": 14.9759,
+      "tok_per_s": 102.56,
+      "per_stream_tok_per_s": 25.64,
+      "peak_vram_gib": 7.6123
+    },
+    "eager_bs8": {
+      "ok": true,
+      "batch_size": 8,
+      "n_runs": 3,
+      "total_gen_tokens": 3072,
+      "total_sec": 14.1295,
+      "tok_per_s": 217.42,
+      "per_stream_tok_per_s": 27.18,
+      "peak_vram_gib": 7.7099
+    }
+  },
+  "throughput_14b_nf4_base": {
+    "nf4_bs1": {
+      "ok": true,
+      "batch_size": 1,
+      "n_runs": 3,
+      "total_gen_tokens": 384,
+      "total_sec": 20.8182,
+      "tok_per_s": 18.45,
+      "per_stream_tok_per_s": 18.45,
+      "peak_vram_gib": 16.8533
+    },
+    "nf4_bs4": {
+      "ok": true,
+      "batch_size": 4,
+      "n_runs": 3,
+      "total_gen_tokens": 1536,
+      "total_sec": 19.4523,
+      "tok_per_s": 78.96,
+      "per_stream_tok_per_s": 19.74,
+      "peak_vram_gib": 17.0014
+    }
+  }
+}

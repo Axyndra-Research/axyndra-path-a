@@ -1,0 +1,40 @@
+{
+  "run_id": "PA-E005C-SPEED-VRAM-4090",
+  "timestamp_utc": "2026-12-22T01:52:10Z",
+  "model": "Qwen/Qwen3-4B",
+  "ckpt": "C:\\Users\\chris\\Desktop\\Axyndra Research\\axyndra-path-a\\checkpoints\\pa_e001_v3_anchor\\lora_final.pt",
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 4090",
+    "total_gib": 23.988,
+    "compute_cap": "8.9",
+    "cuda_visible_devices": "1"
+  },
+  "vram": {
+    "alloc_gib": 7.6234,
+    "peak_alloc_gib": 7.9047,
+    "reserved_gib": 8.0703
+  },
+  "n_merged_layers": 252,
+  "base": {
+    "mean_tok_s": 26.01,
+    "median_tok_s": 26.36,
+    "total_tokens": 662,
+    "total_sec": 25.45
+  },
+  "unmerged_lora": {
+    "mean_tok_s": 16.04,
+    "median_tok_s": 16.13,
+    "total_tokens": 644,
+    "total_sec": 40.16
+  },
+  "merged_lora": {
+    "mean_tok_s": 21.62,
+    "median_tok_s": 22.08,
+    "total_tokens": 640,
+    "total_sec": 29.599
+  },
+  "merged_vs_base_ratio": 0.8312,
+  "merged_vs_unmerged_speedup": 1.3479,
+  "greedy_text_match_unmerged_vs_merged": false
+}

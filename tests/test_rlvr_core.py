@@ -16,8 +16,11 @@ from path_a.rlvr.lora import (
     load_lora_checkpoint,
     lora_disabled,
     lora_frobenius_norm,
+    merge_lora_weights,
     save_lora_checkpoint,
     trainable_lora_params,
+    unmerge_lora_weights,
+    unwrap_merged_lora,
 )
 from path_a.rlvr.verifiers import (
     generate_overwrite_train_tasks,
@@ -96,6 +99,60 @@ class TestRLVRCore(unittest.TestCase):
             self.assertEqual(meta["step"], 7)
             self.assertAlmostEqual(lora_frobenius_norm(mods), float(torch.linalg.norm(dense_dw).item()), places=6)
 
+        # Merge / unmerge equivalence on dense nn.Linear
+        adapted_out = m(x).logits.detach().clone()
+        n_m = merge_lora_weights(m, mods, strict=True)
+        self.assertEqual(n_m, 1)
+        self.assertFalse(mods[0].enabled)
+        merged_out = m(x).logits.detach().clone()
+        self.assertLess((merged_out - adapted_out).abs().max().item(), 1e-5)
+        n_u = unmerge_lora_weights(mods)
+        self.assertEqual(n_u, 1)
+        self.assertTrue(mods[0].enabled)
+        self.assertLess((m(x).logits - adapted_out).abs().max().item(), 1e-5)
+
+        # Unwrap merged LoRALinear back to bare nn.Linear (0% Python wrapper overhead)
+        merge_lora_weights(m, mods, strict=True)
+        n_unwrap = unwrap_merged_lora(m)
+        self.assertEqual(n_unwrap, 1)
+        self.assertIs(type(m.layer0.q_proj), nn.Linear)
+        self.assertLess((m(x).logits - adapted_out).abs().max().item(), 1e-5)
+
+    def test_merge_and_unwrap_inplace_parity_and_reload(self) -> None:
+        from path_a.rlvr.export_hf import merge_and_unwrap_inplace
+        from path_a.rlvr.lora import LoRALinear
+
+        torch.manual_seed(11)
+        m = _ToyLM()
+        x = torch.tensor([[2, 5, 7, 11]], dtype=torch.long)
+        mods, names = inject_lora(m, ("q_proj",), r=4, alpha=8.0, skip_substrings=("experts",))
+        with torch.no_grad():
+            mods[0].lora_B.normal_(0.0, 0.2)
+        adapted_out = m(x).logits.detach().clone()
+
+        with tempfile.TemporaryDirectory() as td:
+            ck = Path(td) / "lora.pt"
+            save_lora_checkpoint(ck, mods, names, {"tag": "export_test"})
+            # Rebuild fresh base model sharing exact initial weights
+            m_export = _ToyLM()
+            with lora_disabled(mods):
+                # Copy only bare base params
+                src_sd = {k.replace(".base.", "."): v for k, v in m.state_dict().items() if "lora_" not in k}
+            m_export.load_state_dict(src_sd, strict=True)
+            stats = merge_and_unwrap_inplace(m_export, ck, target_suffixes=("q_proj",), skip_substrings=("experts",), strict=True)
+            self.assertEqual(stats["n_merged"], 1)
+            self.assertEqual(stats["n_unwrapped"], 1)
+            self.assertEqual(stats["remaining_wrappers"], 0)
+            self.assertFalse(any(isinstance(mod, LoRALinear) for mod in m_export.modules()))
+            self.assertLess((m_export(x).logits - adapted_out).abs().max().item(), 1e-4)
+
+            # Save/reload standalone state dict parity
+            sd_path = Path(td) / "merged.pt"
+            torch.save(m_export.state_dict(), sd_path)
+            m_reload = _ToyLM()
+            m_reload.load_state_dict(torch.load(sd_path, map_location="cpu", weights_only=True), strict=True)
+            self.assertLess((m_reload(x).logits - adapted_out).abs().max().item(), 1e-4)
+
     def test_anchor_topk_kl_zero_at_init_positive_and_differentiable(self) -> None:
         torch.manual_seed(7)
         m = _ToyLM(vocab=128, d=32)
@@ -114,6 +171,11 @@ class TestRLVRCore(unittest.TestCase):
             mods[0].lora_B.normal_(0.0, 0.3)
         kl1 = compute_anchor_topk_kl(m, cached, [0, 1])
         self.assertGreater(float(kl1.item()), 1e-4)
+        # Entropy-normalized scaling matches reference_entropy / max(0.5, mean_h)
+        mean_h = (cached[0].base_entropy + cached[1].base_entropy) / 2.0
+        kl1_norm = compute_anchor_topk_kl(m, cached, [0, 1], entropy_normalize=True, reference_entropy=3.8)
+        expected_scale = 3.8 / max(0.5, mean_h)
+        self.assertAlmostEqual(float(kl1_norm.item()), float(kl1.item()) * expected_scale, places=5)
         kl1.backward()
         self.assertTrue(all(torch.isfinite(p.grad).all().item() for p in trainable_lora_params(mods) if p.grad is not None))
 
@@ -177,6 +239,46 @@ class TestRLVRCore(unittest.TestCase):
             ow_tr = generate_overwrite_train_tasks(wt_tr, n_prompts_per_cell=1, seed=99, context_lengths=(2048,), depths=(4, 6, 8))
             self.assertEqual(len(ow_tr), 6)
             self.assertTrue(all(t.extra["role"] == "modified" and t.extra["depth"] >= 4 for t in ow_tr))
+
+    def test_expanded_pool_zero_leakage(self) -> None:
+        import json
+        from path_a.rlvr.expanded_pools import (
+            DEFAULT_OUT_MANIFEST,
+            DEFAULT_OUT_POOL,
+            build_decontamination_blocklists,
+            normalize_text,
+        )
+        if not DEFAULT_OUT_POOL.exists() or not DEFAULT_OUT_MANIFEST.exists():
+            self.skipTest("expanded_rlvr_pool_v1.json not built yet")
+        man = json.loads(DEFAULT_OUT_MANIFEST.read_text(encoding="utf-8"))
+        self.assertEqual(man["overlap_count_after_filter"], 0)
+        pool = json.loads(DEFAULT_OUT_POOL.read_text(encoding="utf-8"))
+        self.assertEqual(len(pool), man["total_kept"])
+        self.assertGreaterEqual(len(pool), 5000)
+        blocked_ids, blocked_texts = build_decontamination_blocklists(DEFAULT_SPLIT_MANIFEST)
+        for row in pool:
+            self.assertNotIn(str(row["task_id"]), blocked_ids)
+            self.assertNotIn(normalize_text(row["raw_problem"]), blocked_texts)
+
+    def test_load_expanded_pool_and_scoring(self) -> None:
+        from path_a.rlvr.expanded_pools import DEFAULT_OUT_POOL
+        from path_a.rlvr.verifiers import RLVRTask, load_expanded_pool_v1, score_task_response
+        if not DEFAULT_OUT_POOL.exists():
+            self.skipTest("expanded_rlvr_pool_v1.json not built yet")
+        pools = load_expanded_pool_v1(DEFAULT_OUT_POOL, seed=7)
+        self.assertEqual(set(pools.keys()), {"math_l35", "mbpp", "gsm8k"})
+        self.assertGreater(len(pools["math_l35"]), 4500)
+        self.assertGreater(len(pools["mbpp"]), 700)
+        self.assertGreater(len(pools["gsm8k"]), 3000)
+
+        t_g = RLVRTask("g1", "gsm8k_hard", "q", 512, "42", {"style": "gsm8k", "eval_cap": 384, "sweet_cap": 300})
+        self.assertTrue(score_task_response(t_g, "#### 42", False, 120)[1])
+        t_m = RLVRTask("m1", "math_l35", "q", 896, "15", {"style": "boxed", "eval_cap": 512, "sweet_cap": 420})
+        self.assertTrue(score_task_response(t_m, r"\boxed{15}", False, 200)[1])
+        t_s = RLVRTask("s1", "symbolic_logic", "q", 512, "9", {"style": "boxed", "eval_cap": 384, "sweet_cap": 300})
+        self.assertTrue(score_task_response(t_s, r"\boxed{9}", False, 100)[1])
+        t_c = RLVRTask("c1", "python_code", "q", 384, "", {"test_list": ["assert f(2)==4"], "setup_code": ""})
+        self.assertTrue(score_task_response(t_c, "```python\ndef f(x): return x*2\n```", False, 20)[1])
 
 
 if __name__ == "__main__":

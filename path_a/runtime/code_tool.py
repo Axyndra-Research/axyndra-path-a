@@ -186,3 +186,45 @@ def solve_math_with_escalation(
         "extra_tokens": int(n_tok),
         "wall_s": round(time.perf_counter() - t0, 5),
     }
+
+
+def synthesize_self_tests(
+    model: Any,
+    tokenizer: Any,
+    task_prompt: str,
+    *,
+    max_tests: int = 4,
+    max_new_tokens: int = 192,
+    generate_fn: GenerateFn | None = None,
+) -> tuple[list[str], int]:
+    """Synthesize 3-4 syntax-valid `assert ...` sanity tests strictly from a public docstring/signature.
+
+    Used as a bounded fallback ONLY when a coding task provides zero visible tests/doctests
+    (e.g., doctest-free `HumanEval` items). Never touches hidden tests.
+    """
+    import ast
+
+    gen_fn = generate_fn if generate_fn is not None else _default_gen_fn(model, tokenizer)
+    user_msg = (
+        f"Write {max_tests} short, independent Python `assert ...` unit test lines verifying normal "
+        "and edge-case behavior for the function specification below. Output ONLY bare `assert ...` lines "
+        "inside a ```python``` block (no function redefinition, no explanations).\n\n"
+        f"{task_prompt}"
+    )
+    prompt = format_chat_prompt(tokenizer, user_msg) if tokenizer is not None else user_msg
+    raw_txt, n_tok, _ = gen_fn(prompt, max_new_tokens)
+    code = extract_python_code(raw_txt)
+    valid: list[str] = []
+    for ln in code.splitlines():
+        s = ln.strip()
+        if not s.startswith("assert "):
+            continue
+        try:
+            mod = ast.parse(s)
+            if len(mod.body) == 1 and isinstance(mod.body[0], ast.Assert):
+                valid.append(s)
+        except SyntaxError:
+            continue
+        if len(valid) >= max_tests:
+            break
+    return valid, int(n_tok)

@@ -214,6 +214,96 @@ class TestCodeToolAndRouter(unittest.TestCase):
         self.assertEqual(out_m.extracted_answer, "323")
         self.assertEqual(out_m.tool_calls, 1)
 
+    def test_blind_confirm_helpers_arc_stats_and_no_fp(self) -> None:
+        import importlib.util
+        import sys
+        from pathlib import Path
+        bc_path = Path(__file__).resolve().parents[1] / "experiments" / "pa_e005_blind_confirm.py"
+        spec = importlib.util.spec_from_file_location("_pa_e005_blind_confirm_local", bc_path)
+        assert spec is not None and spec.loader is not None
+        bc_mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = bc_mod
+        spec.loader.exec_module(bc_mod)
+        paired_mcnemar_exact = bc_mod.paired_mcnemar_exact
+        parse_arc_grid = bc_mod.parse_arc_grid
+        score_arc_grid = bc_mod.score_arc_grid
+        wilson_ci_95 = bc_mod.wilson_ci_95
+
+        raw = "Pattern repeats rows.\n```text\n123\n456\n```"
+        grid = parse_arc_grid(raw, out_shape=(2, 3))
+        self.assertEqual(grid, [[1, 2, 3], [4, 5, 6]])
+        ex_ok, c_acc = score_arc_grid(grid, [[1, 2, 3], [4, 5, 6]])
+        self.assertEqual(ex_ok, 1)
+        self.assertAlmostEqual(c_acc, 1.0)
+        ex_bad, c_part = score_arc_grid([[1, 2, 0], [4, 5, 6]], [[1, 2, 3], [4, 5, 6]])
+        self.assertEqual(ex_bad, 0)
+        self.assertAlmostEqual(c_part, 5.0 / 6.0, places=5)
+
+        lo, hi = wilson_ci_95(90, 100)
+        self.assertTrue(0.80 < lo < 0.90 < hi < 0.96)
+        mc = paired_mcnemar_exact([1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 0])
+        self.assertEqual(mc["b_base_only"], 0)
+        self.assertEqual(mc["c_cand_only"], 8)
+        self.assertLess(mc["p_two_sided"], 0.01)
+
+        arc_probe = "Solve the grid transformation puzzle.\nExample 1 Input:\n012\n345\nOutput:\n543\n210\nVault ALPHA"
+        self.assertIsNone(detect_and_resolve_state_query(arc_probe))
+
+    def test_arc_program_synthesis_self_tests_and_server(self) -> None:
+        import json as _json
+        import threading
+        import urllib.request
+        from path_a.runtime.arc_solver import parse_arc_prompt_examples, solve_arc_with_program_synthesis
+        from path_a.runtime.code_tool import synthesize_self_tests
+        from path_a.server import create_server
+
+        # 1. ARC prompt parsing + iterative synthesis (fail turn 1 -> pass turn 2!)
+        arc_prompt = (
+            "Solve the grid transformation puzzle.\n\n"
+            "Example 1 Input:\n01\n10\nExample 1 Output:\n10\n01\n\n"
+            "Example 2 Input:\n11\n00\nExample 2 Output:\n00\n11\n\n"
+            "Test Input:\n00\n01\nTest Output:\n"
+        )
+        pairs, test_in = parse_arc_prompt_examples(arc_prompt)
+        self.assertEqual(len(pairs), 2)
+        self.assertEqual(test_in, [[0, 0], [0, 1]])
+        replies = iter([
+            ("```python\ndef transform(grid):\n    return grid\n```", 10, 0.01),
+            ("```python\ndef transform(grid):\n    return [[1 - v for v in r] for r in grid]\n```", 14, 0.01),
+        ])
+        sres = solve_arc_with_program_synthesis(None, None, arc_prompt, max_attempts=3, generate_fn=lambda p, m: next(replies))
+        self.assertTrue(sres["used_synthesis"])
+        self.assertTrue(sres["all_train_passed"])
+        self.assertEqual(sres["attempts"], 2)
+        self.assertEqual(sres["test_output"], [[1, 1], [1, 0]])
+
+        # 2. Self-test synthesizer keeps ONLY valid assert lines
+        st_raw = "```python\ndef ignore(): pass\nassert add(1, 2) == 3\nassert add(0, 0) == 0\nassert broken(\n```"
+        tests, nt = synthesize_self_tests(None, None, "def add(a, b):", max_tests=4, generate_fn=lambda p, m: (st_raw, 12, 0.01))
+        self.assertEqual(tests, ["assert add(1, 2) == 3", "assert add(0, 0) == 0"])
+        self.assertEqual(nt, 12)
+
+        # 3. OpenAI-compatible HTTP server round-trip (/health, /v1/models, /v1/chat/completions)
+        eng = AxyndraInferEngine(config=RuntimeConfig(use_tx_memory=True), generate_fn=lambda p, m: ("42", 1, 0.005))
+        srv = create_server(eng, host="127.0.0.1", port=0, model_id="axyndra-test")
+        port = srv.server_address[1]
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=3) as r:
+                self.assertEqual(_json.loads(r.read().decode())["status"], "ok")
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/models", timeout=3) as r:
+                self.assertEqual(_json.loads(r.read().decode())["data"][0]["id"], "axyndra-test")
+            body = _json.dumps({"model": "axyndra-test", "messages": [{"role": "user", "content": "Hello"}]}).encode()
+            req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", data=body, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=3) as r:
+                data = _json.loads(r.read().decode())
+                self.assertEqual(data["choices"][0]["message"]["content"], "42")
+                self.assertIn("axyndra_telemetry", data)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

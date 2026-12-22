@@ -1,0 +1,49 @@
+{
+  "run_id": "PA-E006A-V02-DEV-CHECK-4090",
+  "timestamp_utc": "2026-12-22T04:51:44Z",
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 4090",
+    "total_gib": 23.988,
+    "compute_cap": "8.9",
+    "cuda_visible_devices": "1"
+  },
+  "vram": {
+    "alloc_gib": 7.6234,
+    "peak_alloc_gib": 9.0372,
+    "reserved_gib": 10.459
+  },
+  "elapsed_sec": 900.43,
+  "speed": {
+    "n_merged": 252,
+    "n_unwrapped": 252,
+    "base": {
+      "mean_tok_s": 25.86,
+      "total_tokens": 662,
+      "total_sec": 25.596
+    },
+    "merged_unwrapped": {
+      "mean_tok_s": 26.33,
+      "total_tokens": 640,
+      "total_sec": 24.305
+    },
+    "ratio": 1.0182
+  },
+  "arc_agi_1_dev": {
+    "n": 16,
+    "raw_ok": 0,
+    "raw_cell_acc": 0.6425,
+    "prog_synth_ok": 0,
+    "prog_synth_cell_acc": 0.6425,
+    "used_synthesis": 0,
+    "all_train_passed": 0
+  },
+  "humaneval_dev_35": {
+    "n": 35,
+    "base_ok": 30,
+    "self_test_repair_ok": 32,
+    "self_tests_generated_count": 35,
+    "repaired_count": 4
+  },
+  "split_hygiene": "strictly_dev_items_only_zero_confirmation_access"
+}

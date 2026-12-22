@@ -1,0 +1,30 @@
+{
+  "pool_file": "C:\\Users\\chris\\Desktop\\Axyndra Research\\axyndra-path-a\\data\\expanded_rlvr_pool_v1.json",
+  "pool_sha256": "e6c8d0a2655eb12d45ab54d733161afc9b769e887aa2eeb0df8a27a1c195ce2b",
+  "created_utc": "2026-12-22T05:37:46Z",
+  "elapsed_sec": 1.8,
+  "total_candidates": 9244,
+  "total_kept": 9146,
+  "removed_blocked_id": 0,
+  "removed_blocked_text": 5,
+  "removed_duplicate": 93,
+  "overlap_count_after_filter": 0,
+  "blocklist_ids": 3062,
+  "blocklist_texts": 3028,
+  "domain_counts": {
+    "gsm8k_hard": 3270,
+    "math_l35": 4824,
+    "python_code": 768,
+    "symbolic_logic": 284
+  },
+  "source_counts": {
+    "DigitalLearningGmbH/MATH-lighteval:train": 4498,
+    "google-research-datasets/mbpp:full:prompt": 10,
+    "google-research-datasets/mbpp:full:train": 369,
+    "google-research-datasets/mbpp:full:validation": 89,
+    "openai/gsm8k:train": 3270,
+    "programmatic_synth_code": 300,
+    "symbolic_logic_synth": 284,
+    "sympy_synth_l35": 326
+  }
+}

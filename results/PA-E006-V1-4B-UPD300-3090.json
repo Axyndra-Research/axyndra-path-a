@@ -1,0 +1,98 @@
+{
+  "run_id": "PA-E006-V1-4B-UPD300-3090",
+  "timestamp_utc": "2026-12-22T17:07:05Z",
+  "model": "Qwen/Qwen3-4B",
+  "ckpt": "/work/checkpoints/pa_e006_v1_4b/lora_upd300.pt",
+  "ckpt_meta": {
+    "run_id": "PA-E006-V1-4B",
+    "update": 300,
+    "retention": {
+      "mean_nll": 3.73828,
+      "mean_kl_vs_base": 0.000959,
+      "max_kl_vs_base": 0.00276
+    },
+    "delta_w_frob": 0.8011658676887874,
+    "config": {
+      "target_updates": 400,
+      "max_attempts": 1150,
+      "group_size": 8,
+      "lr": 2.5e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "beta_kl": 0.04,
+      "beta_anchor": 0.5,
+      "entropy_normalize_anchor": true,
+      "reference_entropy": 3.8,
+      "n_anchors_per_step": 2,
+      "anchor_topk": 64,
+      "max_grad_norm": 1.0,
+      "eval_every_updates": 50,
+      "max_heldout_kl": 0.03,
+      "seed": 20261222,
+      "p_math_l35": 0.6,
+      "p_mbpp": 0.3,
+      "p_overwrite": 0.0,
+      "p_gsm8k": 0.1
+    }
+  },
+  "delta_w_frob": 0.80117,
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 3090",
+    "total_gib": 23.559,
+    "compute_cap": "8.6",
+    "cuda_visible_devices": null
+  },
+  "vram": {
+    "alloc_gib": 7.6234,
+    "peak_alloc_gib": 8.9198,
+    "reserved_gib": 9.2188
+  },
+  "elapsed_sec": 718.49,
+  "decode_tok_s_avg": 49.73,
+  "retention": {
+    "mean_nll": 3.73626,
+    "mean_kl_vs_base": 0.000945,
+    "max_kl_vs_base": 0.001612
+  },
+  "wikitext2_ppl": 25.422,
+  "gsm8k": {
+    "ok": 43,
+    "n": 50,
+    "acc": 0.86,
+    "trunc": 7
+  },
+  "math500_dev": {
+    "ok": 9,
+    "n": 30,
+    "acc": 0.3,
+    "trunc": 19
+  },
+  "mbpp": {
+    "ok": 22,
+    "n": 25,
+    "acc": 0.88
+  },
+  "humaneval": {
+    "ok": 29,
+    "n": 35,
+    "acc": 0.8286
+  },
+  "overwrite_ledger": {
+    "lead4_ok": 45,
+    "strict_ok": 45,
+    "n": 56,
+    "acc": 0.8036,
+    "by_depth": {
+      "1": "32/32 (1.000)",
+      "2": "6/8 (0.750)",
+      "4": "5/8 (0.625)",
+      "6": "2/8 (0.250)"
+    },
+    "stale_intrusion_on_modified": "11/24",
+    "bleed_on_unaffected": "0/24"
+  },
+  "split_hygiene": "strictly_disjoint_from_confirmation_items"
+}

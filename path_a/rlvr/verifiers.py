@@ -349,19 +349,49 @@ def verify_overwrite_response(text: str, gold_code: str, stale_codes: list[str])
     return 0.0, False
 
 
+def load_expanded_pool_v1(pool_path: Path, seed: int = 20261222) -> dict[str, list[RLVRTask]]:
+    """Load zero-leakage `expanded_rlvr_pool_v1.json` into curriculum buckets preserving `task.domain`."""
+    rows = json.loads(Path(pool_path).read_text(encoding="utf-8"))
+    rng = random.Random(seed)
+    rng.shuffle(rows)
+    pools: dict[str, list[RLVRTask]] = {"math_l35": [], "mbpp": [], "gsm8k": []}
+    for r in rows:
+        domain = str(r["domain"])
+        task = RLVRTask(
+            task_id=str(r["task_id"]),
+            domain=domain,
+            prompt_user=str(r["prompt_user"]),
+            max_new_tokens=int(r["max_new_tokens"]),
+            gold=str(r.get("gold", "")),
+            extra=dict(r.get("extra", {})),
+        )
+        if domain in ("math_l35", "symbolic_logic"):
+            pools["math_l35"].append(task)
+        elif domain in ("mbpp", "python_code"):
+            pools["mbpp"].append(task)
+        elif domain in ("gsm8k", "gsm8k_hard"):
+            pools["gsm8k"].append(task)
+        else:
+            raise ValueError(f"Unsupported expanded pool domain: {domain}")
+    return pools
+
+
 def score_task_response(task: RLVRTask, text: str, truncated: bool, n_gen_tokens: int = 0) -> tuple[float, bool]:
-    if task.domain in ("gsm8k", "math_synth", "math_l35"):
+    if task.domain in ("gsm8k", "gsm8k_hard", "math_synth", "math_l35", "symbolic_logic"):
+        default_eval_cap = 384 if task.domain in ("gsm8k", "gsm8k_hard", "symbolic_logic") else 512
+        default_sweet_cap = 300 if task.domain in ("gsm8k", "gsm8k_hard", "symbolic_logic") else 420
+        default_style = "gsm8k" if task.domain in ("gsm8k", "gsm8k_hard") else "boxed"
         return verify_math_response(
             text,
             task.gold,
-            style=task.extra.get("style", "gsm8k"),
+            style=task.extra.get("style", default_style),
             truncated=truncated,
             n_gen_tokens=n_gen_tokens,
-            eval_cap=int(task.extra.get("eval_cap", 384 if task.domain == "gsm8k" else 512)),
-            sweet_cap=int(task.extra.get("sweet_cap", 300 if task.domain == "gsm8k" else 420)),
+            eval_cap=int(task.extra.get("eval_cap", default_eval_cap)),
+            sweet_cap=int(task.extra.get("sweet_cap", default_sweet_cap)),
             max_gen=int(task.max_new_tokens),
         )
-    if task.domain == "mbpp":
+    if task.domain in ("mbpp", "python_code"):
         return verify_code_response(
             text, task.extra["test_list"], setup_code=task.extra.get("setup_code", ""), timeout_s=2.5
         )

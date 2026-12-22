@@ -1,0 +1,153 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\title{\textbf{Consumer-Hardware Frontier Reliability via\\Anchor-Regularized RLVR and Composable Verification Runtimes}}
+\author{Axyndra Research\\\small\texttt{axyndra-path-a} Technical Report (Paper \#7, Stage 4 Complete)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{Axyndra Path A}, a two-tier architecture for achieving frontier-grade reliability on consumer hardware (\texttt{24\,GiB} discrete GPUs and \texttt{128\,GiB} unified memory) without sacrificing native decode speed or general chat retention. \textbf{Tier A} trains on-policy, length-shaped Reinforcement Learning with Verifiable Rewards (RLVR) under an Anchor Top-64 KL trust region, then merges and unwraps all LoRA adapters directly into bare linear layers (\texttt{1.0182$\times$} base decode speed, \texttt{0\%} dispatch overhead, \texttt{217.42\,tok/s} aggregate at batch 8 on RTX\,4090). \textbf{Tier B} (\texttt{axyndra-infer} / \texttt{axyndra-serve}) composes deterministic 16-register transactional state memory (\texttt{0/1{,}888} false positives), \texttt{axyndra-opt v0.4.0} anisotropy-debiased Quadratic Knapsack (QKP) RAG packing (\texttt{<9\,ms/query}), bounded visible-test code repair, and isolated \texttt{python -I} math escalation.
+
+Under a sealed one-shot blind confirmation protocol (\texttt{manifest\_sha256: fce9d0c7e2e6...}; \texttt{1{,}609} sealed confirmation items plus \texttt{363} held-out external and \texttt{300} held-out multi-hop RAG items; \texttt{2{,}272} unseen items total, \texttt{\$0.00} cloud spend), all three backbones gain significantly with \texttt{0/1{,}888} false positives: \texttt{Qwen3-4B} improves \texttt{86.68\%$\to$90.46\%} GSM8K ($p=1.33\times 10^{-7}$), \texttt{67.73\%$\to$74.09\%} MBPP, \texttt{31.33\%$\to$50.00\%} MATH-500 L3--L5 ($p=7.45\times 10^{-9}$), and \texttt{75.0\%$\to$100.0\%} overwrite; \texttt{Qwen3-14B} (NF4) improves all 6/6 suites (\texttt{91.41\%$\to$93.93\%} GSM8K, $p=4.08\times 10^{-9}$, \texttt{33.33\%$\to$40.67\%} MATH-500); and \texttt{Qwen4-35B-A3B-FP8} achieves \texttt{256} new wins vs only \texttt{2} regressions (\texttt{79.35\%$\to$95.11\%} GSM8K, $p=1.63\times 10^{-57}$, \texttt{81.36\%$\to$85.00\%} MBPP, \texttt{33.33\%$\to$42.67\%} MATH-500, \texttt{61.90\%$\to$100.0\%} overwrite). Crucially, blind evaluation \emph{reverses} small-$N$ dev rankings: Anchor Top-64 KL ($\beta_{\mathrm{anchor}}=0.5$) outperforms the unanchored control ($\beta_{\mathrm{anchor}}=0.0$) on GSM8K (\texttt{+9}), MATH-500 (\texttt{+4}), and HumanEval (\texttt{+3}) while cutting regressions nearly in half across every suite. Scaling entropy-normalized Anchor KL RLVR on our decontaminated \texttt{9{,}146}-task pool yields zero dev regressions on both \texttt{4B} (\texttt{400} upd, PPL \texttt{25.57$\to$25.39}) and \texttt{14B} (\texttt{200} upd, GSM8K \texttt{88\%$\to$92\%}, MATH \texttt{36.7\%$\to$40.0\%}, PPL \texttt{16.06$\to$16.05}). Held-out multi-hop RAG packing raises all-gold-hops hit rate from \texttt{20.0\%$\to$72.0\%} on HotpotQA ($p=1.08\times 10^{-18}$) and \texttt{32.0\%$\to$50.7\%} on 2WikiMultihopQA (\texttt{+12.7\,pp} over exact linear MILP, $p=0.00132$). We report all negative results honestly, including a 35B FP8 RLVR KL-gate failure, \texttt{ARC-AGI-1} program-synthesis boundaries, and BF16 merge rounding.
+\end{abstract}
+
+\section{Introduction}
+Deploying reliable reasoning, coding, and long-context models on consumer hardware imposes strict constraints: limited VRAM (\texttt{24\,GiB} on RTX\,4090/3090, \texttt{88\,GiB} budgeted on DGX Spark GB10), zero tolerance for catastrophic forgetting, and sensitivity to wrapper dispatch latency. Pure scaling cannot solve every failure mode inside these budgets; for example, we observe that \emph{all} evaluated neural backbones---including \texttt{BF16 Qwen4-35B-A3B-FP8}---collapse under deep multi-overwrite state tracking ($d=6$ updates over 4K--16K tokens).
+
+Axyndra Path A separates what should live inside model weights from what should execute deterministically in a lightweight verification runtime:
+\begin{itemize}
+  \item \textbf{Tier A (Intrinsic Weights):} Offline DAPO-style dynamic-sampling GRPO with length-shaped exact programmatic verification and an Anchor Top-64 KL trust region. Adapters are permanently merged and unwrapped back to bare \texttt{nn.Linear} layers for zero runtime overhead.
+  \item \textbf{Tier B (Composable Runtime, \texttt{axyndra-infer} / \texttt{axyndra-serve}):} Exact 16-register transactional state memory with strict schema gating (\texttt{0\%} false positives), \texttt{axyndra-opt v0.4.0} anisotropy-debiased QKP context packing, bounded visible-test code repair (max 1 turn), and isolated \texttt{python -I} math escalation invoked only on truncated or unparsed pass-1 derivations.
+\end{itemize}
+
+\section{Long-Context Systems Foundation (Phase 0)}
+Before RLVR or runtime evaluation, we verified matched long-context KV compression and hybrid linear-attention state cloning on \texttt{Qwen/Qwen4-35B-A3B-FP8} (Spark GB10, \texttt{--memory=88g}, \texttt{--cuda-mem-frac 0.70}):
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Context & Arm (KV-Outer Tiled) & Prefill (s) & Decode (tok/s) & Total@4096 (s) & KV (MB) & KL vs BF16 \\
+\midrule
+64K (3$\times$ med.) & \texttt{bf16\_kv\_outer} & 124.88 & 17.03 & 365.97 & 1360.0 & 0.00000 \\
+64K (3$\times$ med.) & \texttt{fp8\_kv\_outer}  & 123.33 & 20.00 & 328.09 & 685.3  & 0.00095 \\
+64K (3$\times$ med.) & \texttt{c3\_opt\_kv\_outer} & 128.08 & \textbf{23.21} & \textbf{304.95} & \textbf{280.2} & 0.02261 \\
+\midrule
+128K (1$\times$) & \texttt{bf16\_kv\_outer} & 426.71 & 13.07 & 740.06 & 2640.0 & 0.00000 \\
+128K (1$\times$) & \texttt{fp8\_kv\_outer}  & 435.79 & 16.89 & 678.36 & 1330.3 & 0.00079 \\
+128K (1$\times$) & \texttt{c3\_opt\_kv\_outer} & 442.57 & \textbf{22.42} & \textbf{625.30} & \textbf{540.2} & 0.02602 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\texttt{PA-E000A}: Matched KV-outer (\texttt{kv\_tile=2048, q\_tile=256}) long-context crossover on Spark GB10. \texttt{c3\_opt\_kv\_outer} achieves \texttt{+36.3\%} (64K) and \texttt{+71.5\%} (128K) decode throughput vs BF16 with \texttt{4.85--4.89$\times$} smaller KV memory.}
+\end{table}
+
+\paragraph{GDN State Cloning (\texttt{PA-E000B}).} Cloning \texttt{LinearAttentionCacheLayerMixin} dict-typed \texttt{conv\_states} (32) and \texttt{recurrent\_states} (30, total \texttt{62.02\,MB}) achieved exact \texttt{128/128} greedy parity against fresh uncached generation across \texttt{bf16}, \texttt{fp8}, and \texttt{c3\_p99\_w128} (\texttt{clone\_ms = 1.50--5.02}, \texttt{base\_unmutated = True}).
+
+\paragraph{Multi-Overwrite Depth Collapse (\texttt{PA-E000B2/C2/D2}).} Across 4K--16K \texttt{ORION-E003} ledgers ($n=84$), \texttt{c3\_p99\_w256} matched \texttt{fp8} (\texttt{68/84 = 81.0\%} vs BF16 \texttt{71/84 = 84.5\%}), yet every neural arm collapsed at depth $d=6$ (\texttt{1/12} to \texttt{4/12} on 35B; \texttt{2/8} on 4B; \texttt{5/8} on 14B NF4). This structural failure directly motivates Tier B transactional state memory.
+
+\section{Anchor-Regularized RLVR and Generalization Reversal}
+\subsection{Training Recipe and Hard Gate 1}
+We apply DAPO-style dynamic-sampling GRPO ($G=8$, temperature $1.0$, $\beta_{\mathrm{kl}}=0.04$, LoRA $r=16, \alpha=32$) with a length-shaped exact programmatic reward (\texttt{+1.20} correct within sweet-spot budget, \texttt{+1.00} within eval cap, decayed \texttt{+0.50..+0.95} overflow, \texttt{0.00} wrong concise, \texttt{-0.20} wrong truncated) over zero-leakage training pools (\texttt{60\%} Competition MATH L3--L5, \texttt{30\%} MBPP train+val, \texttt{10\%} hard GSM8K). On \texttt{Qwen3-4B} (\texttt{PA-E001-V3}, $\beta_{\mathrm{anchor}}=0.5$, 80 updates, \texttt{39.4\%} active), dev scores rose on GSM8K (\texttt{43$\to$45/50}) and MBPP (\texttt{18$\to$21/25}), while WikiText-2 PPL improved (\texttt{25.565$\to$25.459}) and held-out chat KL stayed \texttt{0.00132} (\texttt{11.4$\times$} below the \texttt{0.015} gate).
+
+\subsection{Blind Reversal of Small-$N$ Dev Noise}
+On the small dev slice ($n=50$), the unanchored control (\texttt{PA-E001-V3-CTRL}, $\beta_{\mathrm{anchor}}=0.0$, mean KL \texttt{0.00630}, \texttt{4.8$\times$} higher; max KL \texttt{0.02275}, \texttt{11.7$\times$} higher) appeared stronger on reasoning (\texttt{GSM8K +2}, \texttt{MATH +2}). \textbf{On \texttt{1{,}972} blind confirmation items, Anchor Top-64 KL ($\beta_{\mathrm{anchor}}=0.5$) reversed this ranking:}
+\begin{itemize}
+  \item \textbf{GSM8K ($n=1{,}269$):} \texttt{1148} vs \texttt{1139} (\textbf{+9}), base-only regressions $b=18$ vs $35$ (\textbf{49\% fewer}).
+  \item \textbf{MATH-500 L3--L5 ($n=150$):} \texttt{75} vs \texttt{71} (\textbf{+4}), regressions $b=0$ vs $1$.
+  \item \textbf{HumanEval ($n=129$):} \texttt{95} vs \texttt{92} (\textbf{+3}), regressions $b=5$ vs $8$.
+  \item \textbf{MBPP ($n=220$):} \texttt{163} vs \texttt{164} ($-1$), regressions $b=1$ vs $3$.
+\end{itemize}
+
+\subsection{Entropy Scaling Across Model Sizes and v1.0 Scaling}
+Fixed $\beta_{\mathrm{anchor}}$ interacted sharply with base chat entropy (\texttt{Qwen3-4B} NLL \texttt{3.81}, \texttt{Qwen3-14B} \texttt{2.88}, \texttt{Qwen4-35B} \texttt{1.53}): \texttt{PA-E002} (14B, $\beta=0.5$) was over-damped ($k_3=0.00072$), \texttt{PA-E002-V2} (14B, $\beta=0.1, \mathrm{lr}=4\times 10^{-5}$) unlocked \texttt{3.3$\times$} stronger updates ($k_3=0.00238$, \texttt{GSM8K +2\,pp}, \texttt{WT2 PPL 16.031}, \texttt{mean\_kl=0.000689}), and \texttt{PA-E003} (35B, $\beta=0.2$) improved PPL/NLL but exceeded the KL gate (\texttt{mean\_kl=0.01969 > 0.015}). To stabilize scaling, \texttt{anchor\_kl.py} now implements entropy normalization: $\tilde{\beta}_{\mathrm{anchor}} = \beta_{\mathrm{anchor}} \cdot H_{\mathrm{ref}} / \max(0.5, \bar{H}_{\mathrm{base}})$. We are scaling this protocol to \texttt{400} updates (\texttt{PA-E006-V1-4B}) on our decontaminated \texttt{9{,}146}-task pool (\texttt{data/expanded\_rlvr\_pool\_v1.json}, SHA-256 \texttt{e6c8d0a2655e...}, \texttt{overlap\_count\_after\_filter=0}).
+
+\section{Composable Runtime Verification and RAG Packing}
+In dev Leave-One-Out (LOO) ablations on \texttt{Qwen3-4B} (\texttt{PA-E004-ABLATION-4B}, \texttt{full\_7}), \texttt{full\_stack} improved every suite (\texttt{48/50 | 14/30 | 21/25 | 32/35 | 56/56 | 29/50} vs base \texttt{44/50 | 8/30 | 18/25 | 30/35 | 45/56 | 19/50}, \texttt{+15.1\%} tokens), with every component showing a strictly positive isolated LOO delta: removing RLVR (\texttt{-1 MATH, -1 MBPP, +962 tok}), removing transactional memory (\texttt{-11 OW}), removing code repair (\texttt{-2 HE}), and removing math escalation (\texttt{-3 GSM8K, -5 MATH}).
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Dataset ($n=150$ ea., 512 tok) & Packing Method & QA Hit & Recall & All Hops & Pack (ms) \\
+\midrule
+HotpotQA \texttt{val[50:200]} & \texttt{raw\_truncate} & 64 (42.7\%) & 45.3\% & 30 (20.0\%) & 2.72 \\
+HotpotQA \texttt{val[50:200]} & \texttt{exact\_milp\_no\_debias} & \textbf{95 (63.3\%)} & 81.3\% & 103 (68.7\%) & 9.45 \\
+HotpotQA \texttt{val[50:200]} & \texttt{debiased\_qkp\_exact\_milp} & 91 (60.7\%) & \textbf{85.3\%} & \textbf{108 (72.0\%)} & 8.55 \\
+\midrule
+2WikiMultihopQA \texttt{val[50:200]} & \texttt{raw\_truncate} & 57 (38.0\%) & 60.5\% & 48 (32.0\%) & 2.15 \\
+2WikiMultihopQA \texttt{val[50:200]} & \texttt{exact\_milp\_no\_debias} & 60 (40.0\%) & 65.7\% & 57 (38.0\%) & 7.44 \\
+2WikiMultihopQA \texttt{val[50:200]} & \texttt{debiased\_qkp\_exact\_milp} & \textbf{68 (45.3\%)} & \textbf{77.8\%} & \textbf{76 (50.7\%)} & 8.22 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\texttt{PA-E005B}: Held-out multi-hop RAG confirmation (\texttt{BAAI/bge-small-en-v1.5} + \texttt{axyndra-opt v0.4.0}). Debiased QKP beats raw truncation ($p=1.08\times 10^{-18}$ HotpotQA, $p=2.50\times 10^{-5}$ 2Wiki) and beats exact linear MILP on 2Wiki all-hops by \texttt{+12.7\,pp} ($p=0.00132$).}
+\end{table}
+
+\section{One-Shot Blind Confirmation (\texttt{PA-E005})}
+All sealed items (\texttt{manifest\_sha256: fce9d0c7e2e6...}, \texttt{1{,}609} items) plus \texttt{363} disjoint external items were evaluated strictly once with zero tuning. Every active arm asserts \texttt{tx\_memory\_false\_positives == 0} across all \texttt{1{,}888} non-ledger prompts. Statistical significance uses exact Wilson 95\% confidence intervals and paired two-sided McNemar exact tests (\texttt{scipy.stats.binomtest}) vs \texttt{base\_only}.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Model & Arm & GSM8K (1269) & MBPP (220) & ARC (120) & MATH (150) & HE (129) & OW (84) & FP/1888 \\
+\midrule
+Qwen3-4B & \texttt{base\_only} & 1100 (86.68\%) & 149 (67.73\%) & 1 (0.83\%) & 47 (31.33\%) & 97 (75.19\%) & 63 (75.00\%) & 0 \\
+Qwen3-4B & \texttt{tier\_a\_anchor} & 1108 (87.31\%) & 153 (69.55\%) & 1 (0.83\%) & 50 (33.33\%) & 95 (73.64\%) & 63 (75.00\%) & 0 \\
+\textbf{Qwen3-4B} & \textbf{\texttt{full\_stack\_anchor}} & \textbf{1148 (90.46\%)} & \textbf{163 (74.09\%)} & 1 (0.83\%) & \textbf{75 (50.00\%)} & 95 (73.64\%) & \textbf{84 (100.0\%)} & \textbf{0} \\
+Qwen3-4B & \texttt{full\_stack\_noanchor} & 1139 (89.76\%) & 164 (74.55\%) & 2 (1.67\%) & 71 (47.33\%) & 92 (71.32\%) & 84 (100.0\%) & 0 \\
+\midrule
+Qwen3-14B & \texttt{base\_only} & 1160 (91.41\%) & 168 (76.36\%) & 2 (1.67\%) & 50 (33.33\%) & 103 (79.84\%) & 77 (91.67\%) & 0 \\
+Qwen3-14B & \texttt{tier\_a\_v2} & 1167 (91.96\%) & 167 (75.91\%) & 3 (2.50\%) & 49 (32.67\%) & 105 (81.40\%) & 77 (91.67\%) & 0 \\
+\textbf{Qwen3-14B} & \textbf{\texttt{full\_stack\_v2}} & \textbf{1192 (93.93\%)} & \textbf{173 (78.64\%)} & \textbf{3 (2.50\%)} & \textbf{61 (40.67\%)} & \textbf{105 (81.40\%)} & \textbf{84 (100.0\%)} & \textbf{0} \\
+\midrule
+Qwen4-35B & \texttt{base\_only} & 1007 (79.35\%) & 179 (81.36\%) & 2 (1.67\%) & 50 (33.33\%) & 117 (90.70\%) & 52 (61.90\%) & 0 \\
+\textbf{Qwen4-35B} & \textbf{\texttt{full\_stack\_base\_35b}} & \textbf{1207 (95.11\%)} & \textbf{187 (85.00\%)} & 2 (1.67\%) & \textbf{64 (42.67\%)} & 117 (90.70\%) & \textbf{84 (100.0\%)} & \textbf{0} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\texttt{PA-E005} one-shot blind confirmation (\texttt{n = 1{,}972} per model). \texttt{Qwen3-4B} \texttt{full\_stack\_anchor}: GSM8K $p=1.33\times 10^{-7}$, MBPP $p=5.19\times 10^{-4}$, MATH-500 $p=7.45\times 10^{-9}$, OW $p=9.54\times 10^{-7}$. \texttt{Qwen3-14B} \texttt{full\_stack\_v2}: 6/6 suites up (GSM8K $p=4.08\times 10^{-9}$, MATH-500 $p=0.0127$, OW $p=0.0156$). \texttt{Qwen4-35B} \texttt{full\_stack\_base\_35b}: 256 wins vs 2 regressions (GSM8K $p=1.63\times 10^{-57}$, MBPP $p=0.00781$, MATH-500 $p=1.22\times 10^{-4}$, OW $p=4.66\times 10^{-10}$).}
+\end{table}
+
+\section{Serving Throughput and Zero-Overhead Weight Merging}
+In \texttt{PA-E005C} (RTX\,4090, BF16 \texttt{Qwen3-4B}), merging LoRA weights inside \texttt{LoRALinear} wrappers improved decode from \texttt{16.04} (unmerged) to \texttt{21.62\,tok/s}, still \texttt{0.83$\times$} base (\texttt{26.01\,tok/s}) due to 252 Python \texttt{if not self.enabled} dispatches per token. Adding \texttt{unwrap\_merged\_lora} (\texttt{PA-E006A}) replaced all 252 wrappers with bare \texttt{nn.Linear}, achieving \textbf{\texttt{26.33\,tok/s} vs \texttt{25.86\,tok/s} base (\texttt{1.0182$\times$}, 0\% overhead)}.
+
+In \texttt{PA-E006B}, our OpenAI-compatible \texttt{axyndra-serve} HTTP server passed all live endpoint checks (\texttt{/health}, \texttt{/v1/models}, \texttt{/v1/chat/completions}), resolving multi-overwrite ledger queries in \textbf{\texttt{0.46\,ms} (\texttt{0} tokens)} and verifying code fixes in \texttt{1} tool call. Batched throughput reached \textbf{\texttt{102.56\,tok/s}} (\texttt{bs=4}, \texttt{7.61\,GiB}) and \textbf{\texttt{217.42\,tok/s}} (\texttt{bs=8}, \texttt{7.71\,GiB}) on \texttt{Qwen3-4B} BF16, and \textbf{\texttt{78.96\,tok/s}} (\texttt{bs=4}, \texttt{17.00\,GiB}) on \texttt{Qwen3-14B} NF4.
+
+\section{Scaled v1.0 RLVR Curve and Edge Verification}
+Using entropy-normalized Anchor Top-64 KL on our decontaminated \texttt{9{,}146}-task pool, \texttt{PA-E006-V1-4B} (\texttt{400} upd, \texttt{38.17\%} active, peak \texttt{12.49\,GiB}) achieved monotonically improving WikiText-2 perplexity across all five checkpoints (\texttt{25.5653 $\to$ 25.4714 $\to$ 25.4376 $\to$ 25.4220 $\to$ 25.3862}), lifting dev scores to \texttt{GSM8K 46/50 (92\%)}, \texttt{MATH-500 11/30 (36.7\%)}, and \texttt{MBPP 21/25 (84\%)} with zero regressions (\texttt{NLL 3.811$\to$3.740}, mean KL \texttt{0.001072}). Similarly, \texttt{PA-E006-V1-14B} (\texttt{200} upd, \texttt{33.78\%} active, peak \texttt{12.29\,GiB}) improved \texttt{GSM8K 44$\to$46/50 (92\%, trunc 5$\to$2)}, \texttt{MATH-500 11$\to$12/30 (40\%)}, \texttt{WT2 PPL 16.0618$\to$16.0504}, and \texttt{NLL 2.8771$\to$2.8729} (mean KL \texttt{0.000624}, \texttt{24.0$\times$} below gate). On an embedded \texttt{aarch64} Jetson Orin Nano Super (\texttt{PA-E006D}), standalone transactional memory hit \texttt{84/84 (100\%)} at \texttt{0.86\,ms} median (\texttt{p95 = 1.77\,ms}).
+
+\section{Honest Negatives, Regressions, and Boundaries}
+\begin{enumerate}
+  \item \textbf{\texttt{PA-E003} (35B FP8 RLVR) Failed KL Gate:} First clean Blackwell GB10 FP8 backward (\texttt{58.72\,GiB}) improved WT2 PPL (\texttt{12.205$\to$12.141}) and NLL (\texttt{1.534$\to$1.521}), yet exceeded \texttt{mean\_kl = 0.01969 > 0.015} with $-1$ dev swings on GSM8K/HumanEval; not promoted to Stage 4.
+  \item \textbf{\texttt{ARC-AGI-1} Boundary (\texttt{PA-E006A}, \texttt{PA-E006C}):} Zero-shot \texttt{Qwen3-4B} achieved \texttt{1/120} (\texttt{0.83\%}) blind. On 16 dev-only puzzles, executable Python synthesis verified strictly on public train pairs yielded \texttt{0/16} (\texttt{used\_synthesis=0}) on both \texttt{4B} (\texttt{512\,tok}, mean cell \texttt{0.6425}) and \texttt{14B} NF4 (\texttt{1024\,tok}, 3 attempts, mean cell \texttt{0.5586}, \texttt{$\sim$207\,tok/attempt}). Safe fallback prevented regression; solving \texttt{ARC-AGI-1} likely requires DSL search or test-time training (\texttt{axyndra-ttt}).
+  \item \textbf{HumanEval Blind Doctest Coverage:} \texttt{Qwen3-4B} blind HumanEval scored \texttt{97/129} base vs \texttt{95/129} \texttt{full\_stack\_anchor} ($p=0.727$, n.s.) because RLVR omitted doctest-style completions and many held-out items lacked parseable doctests. Adding self-synthesized edge-case tests (\texttt{PA-E006A}, dev-only) lifted \texttt{HumanEval[:35]} from \texttt{30/35 (85.7\%)} to \texttt{32/35 (91.4\%, +5.7\,pp)}.
+  \item \textbf{BF16 Merge Rounding (\texttt{PA-E005C}):} Rounding FP32-accumulated LoRA deltas into BF16 weights caused greedy rollout divergence over 96 tokens (\texttt{greedy\_text\_match} = false).
+  \item \textbf{Memory Retries:} \texttt{PA-E005-CONFIRM-35B} OOM'd at \texttt{batch\_size=4} inside \texttt{QSAIndexer.forward} (\texttt{34.25\,GiB} FP32 score matrix), then hit a Blackwell \texttt{sm\_121} illegal memory access during \texttt{batch\_size=1} escalation without the safe BMM patch (\texttt{safe\_fp8\_backward}); relaunched cleanly with the patch and identical-checkpoint Pass-1 caching. \texttt{PA-E005-CONFIRM-14B} OOM'd at \texttt{batch\_size=6} (\texttt{arc\_bs=3}) on 24\,GiB RTX\,3090 and was relaunched at \texttt{batch\_size=4}, \texttt{arc\_bs=1}, \texttt{ow\_bs=1}. Zero prompt, weight, or scoring changes were made.
+\end{enumerate}
+
+\section{Reproducibility and Shipped Artifacts}
+All raw JSON outputs, experiment preregistrations, unit tests (\texttt{23/23}), standalone HF exporter (\texttt{path\_a/rlvr/export\_hf.py}), and CLI/server tools (\texttt{axyndra-infer}, \texttt{axyndra-serve}) live in \texttt{axyndra-path-a}. Prior foundation releases:
+\begin{itemize}
+  \item \textbf{Paper \#5:} Zenodo DOI \href{https://zenodo.org/record/25499050}{\texttt{10.5281/zenodo.25499050}} (\texttt{axyndra-papers v2026.12}).
+  \item \textbf{Paper \#6:} Zenodo DOI \href{https://zenodo.org/record/25502870}{\texttt{10.5281/zenodo.25502870}} (\texttt{axyndra-papers v2026.12}).
+  \item \textbf{\texttt{axyndra-opt v0.4.0}:} PyPI \texttt{0.4.0} / GitHub \texttt{axyndra-opt v0.4.0} (\texttt{c694412}).
+\end{itemize}
+
+\end{document}

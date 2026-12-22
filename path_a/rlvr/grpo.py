@@ -50,6 +50,8 @@ class GRPOConfig:
     top_p: float = 0.95
     beta_kl: float = 0.04
     beta_anchor: float = 0.5
+    entropy_normalize_anchor: bool = False
+    reference_entropy: float = 3.8
     n_anchors_per_step: int = 2
     anchor_topk: int = 64
     max_grad_norm: float = 1.0
@@ -289,7 +291,11 @@ def run_grpo_rlvr(
         if cfg.beta_anchor > 0.0 and cached_anchors:
             anc_idxs = [(anchor_cursor + j) % len(cached_anchors) for j in range(cfg.n_anchors_per_step)]
             anchor_cursor = (anchor_cursor + cfg.n_anchors_per_step) % len(cached_anchors)
-            anc_kl = compute_anchor_topk_kl(model, cached_anchors, anc_idxs)
+            anc_kl = compute_anchor_topk_kl(
+                model, cached_anchors, anc_idxs,
+                entropy_normalize=cfg.entropy_normalize_anchor,
+                reference_entropy=cfg.reference_entropy,
+            )
             (cfg.beta_anchor * anc_kl).backward()
             anchor_kl_val = float(anc_kl.item())
 

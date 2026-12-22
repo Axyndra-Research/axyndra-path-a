@@ -24,6 +24,7 @@ from path_a.rlvr.grpo import GRPOConfig, run_grpo_rlvr
 from path_a.rlvr.lora import inject_lora
 from path_a.rlvr.verifiers import (
     generate_overwrite_train_tasks,
+    load_expanded_pool_v1,
     load_gsm8k_train_tasks,
     load_math_train_l35_tasks,
     load_mbpp_train_tasks,
@@ -45,6 +46,9 @@ def main() -> None:
     ap.add_argument("--lr", type=float, default=3e-5)
     ap.add_argument("--beta-kl", type=float, default=0.04)
     ap.add_argument("--beta-anchor", type=float, default=0.5)
+    ap.add_argument("--expanded-pool", default="")
+    ap.add_argument("--entropy-normalize-anchor", action="store_true")
+    ap.add_argument("--reference-entropy", type=float, default=3.8)
     ap.add_argument("--eval-every", type=int, default=20)
     ap.add_argument("--max-heldout-kl", type=float, default=0.03)
     ap.add_argument("--seed", type=int, default=20261221)
@@ -58,11 +62,14 @@ def main() -> None:
 
     wt_train_json = REPO_ROOT / "data" / "wikitext2_train_paragraphs.json"
     math_json = REPO_ROOT / "data" / "math_train_l35.json"
-    pools = {
-        "gsm8k": load_gsm8k_train_tasks(n_max=500, seed=args.seed, min_answer_chars=360),
-        "math_l35": load_math_train_l35_tasks(math_json, n_max=1500, seed=args.seed),
-        "mbpp": load_mbpp_train_tasks(Path(args.manifest)),
-    }
+    if args.expanded_pool:
+        pools = load_expanded_pool_v1(Path(args.expanded_pool), seed=args.seed)
+    else:
+        pools = {
+            "gsm8k": load_gsm8k_train_tasks(n_max=500, seed=args.seed, min_answer_chars=360),
+            "math_l35": load_math_train_l35_tasks(math_json, n_max=1500, seed=args.seed),
+            "mbpp": load_mbpp_train_tasks(Path(args.manifest)),
+        }
     if GRPOConfig.p_overwrite > 0.0:
         pools["overwrite"] = generate_overwrite_train_tasks(
             wt_train_json, n_prompts_per_cell=4, seed=777001, context_lengths=(2048, 4096), depths=(4, 6, 8)
@@ -112,6 +119,8 @@ def main() -> None:
         lr=args.lr,
         beta_kl=args.beta_kl,
         beta_anchor=args.beta_anchor,
+        entropy_normalize_anchor=args.entropy_normalize_anchor,
+        reference_entropy=args.reference_entropy,
         eval_every_updates=args.eval_every,
         max_heldout_kl=args.max_heldout_kl,
         seed=args.seed,

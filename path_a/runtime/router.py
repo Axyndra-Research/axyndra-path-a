@@ -19,6 +19,8 @@ class RuntimeConfig:
     use_rag_packer: bool = True
     use_code_repair: bool = True
     use_math_escalation: bool = True
+    use_self_test_fallback: bool = False
+    use_arc_program_synthesis: bool = False
     kv_mode: str = "auto"  # "auto" | "bf16" | "fp8" | "cdkv_v3"
     rag_token_budget: int = 2048
     rag_diversity_weight: float = 0.5
