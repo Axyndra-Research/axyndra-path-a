@@ -1,7 +1,8 @@
-# Axyndra Path A — Final Report (`v0.1.0`)
+# Axyndra Path A — Final Report (`v1.0.0`)
 
-**Repo:** `axyndra-path-a`  
-**Status:** Stage 4 One-Shot Blind Confirmation — **ALL THREE MODELS (`Qwen3-4B`, `Qwen3-14B` NF4, `Qwen4-35B-A3B-FP8`) COMPLETE** (`n = 2,272` blind items, `0` false positives); scaled `v1.0` RLVR (`PA-E006-V1-4B` `400` upd, `PA-E006-V1-14B` `200` upd) COMPLETE; external releases (`Paper #5`, `Paper #6`, `axyndra-opt v0.4.0`) LIVE.  
+**Repo:** [`Axyndra-Research/axyndra-path-a`](https://github.com/Axyndra-Research/axyndra-path-a) (`v1.0.0`)  
+**Paper #7:** Zenodo DOI [`10.5281/zenodo.25538007`](https://zenodo.org/record/25538007) (`axyndra-papers v2026.12`)  
+**Status:** Stage 4 One-Shot Blind Confirmation — **ALL THREE MODELS (`Qwen3-4B`, `Qwen3-14B` NF4, `Qwen4-35B-A3B-FP8`) COMPLETE** (`n = 2,272` blind items, `0` false positives); scaled `v1.0` RLVR (`PA-E006-V1-4B` `400` upd, `PA-E006-V1-14B` `200` upd) + standalone merged+unwrapped BF16 exports (`PA-E006E`) COMPLETE; external releases (`Paper #5`, `Paper #6`, `Paper #7`, `axyndra-opt v0.4.0`) LIVE.  
 **Sealed Manifest SHA-256:** `fce9d0c7e2e6ea4df918979a91b76ffe17f5baca0bfb1497ec13141f628dc143` (`1,609` sealed `confirmation_items`: `1,269` GSM8K, `220` MBPP, `120` ARC-AGI-1; `0` cross-partition overlap).  
 **Total Blind Evaluation Scope:** `2,272` unseen items (`1,609` sealed + `150` held-out `MATH-500` L3–L5 + `129` held-out `HumanEval` + `84` unseen `ORION-E003` overwrite queries + `300` held-out multi-hop RAG items).  
 **Total Cloud Spend:** `$0.00` (100% authorized local consumer hardware: RTX 4090 `24 GiB`, Spark RTX 3090 `24 GiB`, Spark GB10 `121.69 GiB` unified).
@@ -125,11 +126,15 @@ Training purely on the decontaminated **`9,146`-task pool** (`data/expanded_rlvr
 
 ---
 
-## 9. Shipped Artifacts & v1.0 Readiness
+## 9. Shipped Artifacts & `v1.0.0` Release
 
+- **Paper #7:** Zenodo DOI [`10.5281/zenodo.25538007`](https://zenodo.org/record/25538007) + GitHub `Axyndra-Research/axyndra-papers` `v2026.12` + `Axyndra-Research/axyndra-path-a` `v1.0.0`
 - **Paper #5:** Zenodo DOI [`10.5281/zenodo.25499050`](https://zenodo.org/record/25499050) + GitHub `Axyndra-Research/axyndra-papers` `v2026.12`
 - **Paper #6:** Zenodo DOI [`10.5281/zenodo.25502870`](https://zenodo.org/record/25502870) + GitHub `Axyndra-Research/axyndra-papers` `v2026.12`
 - **`axyndra-opt v0.4.0`:** PyPI `0.4.0` + GitHub release `v0.4.0` (`c694412`)
+- **Standalone Merged+Unwrapped BF16 Exports (`PA-E006E`, verified `0` wrappers + greedy reload smoke tests):**
+  - `Axyndra-4B-v1` (`252/252` layers, `8,044,982,080` bytes, `model.safetensors` SHA-256 `fb57ed7e1d89ad725194d55a73951f3525f26842873ed603450c64ab076ada15`, `results/PA-E006E-EXPORT-4B-V1.json`; RTX 3090 smoke test `"408"` PASS)
+  - `Axyndra-14B-v1` (`280/280` layers, `29,536,666,272` bytes, `model.safetensors` SHA-256 `d96c61879f42a1c770d09a45c4cdf8f6098b670fe2b39b3b1f48b9f498655c36`, `results/PA-E006E-EXPORT-14B-V1.json`; GB10 smoke test `"408"` PASS)
 - **`axyndra-infer` / `axyndra-serve`:** CLI & OpenAI-compatible HTTP server (`path_a/cli.py`, `path_a/server.py`) supporting `--backend local` (merged+unwrapped `1.0182×`) and `--backend openai` proxy for vLLM/SGLang/llama.cpp/Ollama.
 - **Standalone HF Exporter:** `path_a/rlvr/export_hf.py` (`merge_and_unwrap_inplace`, zero-wrapper assertion, safetensors + SHA256 metadata).
 - **Expanded Zero-Leakage RLVR Pool v1:** `data/expanded_rlvr_pool_v1.json` (`9,146` verified tasks; `4,824` `math_l35`, `3,270` `gsm8k_hard`, `768` `python_code`, `284` `symbolic_logic`; `overlap_count_after_filter=0` against `3,062` IDs / `3,028` normalized texts).

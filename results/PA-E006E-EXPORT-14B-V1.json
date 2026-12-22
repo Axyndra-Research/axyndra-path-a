@@ -1,0 +1,53 @@
+{
+  "base_model": "Qwen/Qwen3-14B",
+  "source_ckpt": "checkpoints/pa_e006_v1_14b/lora_final.pt",
+  "source_ckpt_sha256": "57248169335f5b031d427d64215dea5335ed0d5f69d7a63ded6341da7cda8f33",
+  "dtype": "torch.bfloat16",
+  "exported_utc": "2026-12-22T17:46:44Z",
+  "elapsed_sec": 80.51,
+  "merge_stats": {
+    "r": 16,
+    "alpha": 32.0,
+    "n_adapters": 280,
+    "n_merged": 280,
+    "n_unwrapped": 280,
+    "remaining_wrappers": 0,
+    "ckpt_meta": {
+      "run_id": "PA-E006-V1-14B",
+      "model": "Qwen/Qwen3-14B",
+      "n_updated": 200,
+      "n_skipped": 392,
+      "n_attempts": 592,
+      "delta_w_frob": 1.9344998196894303,
+      "stopped_early": false,
+      "stop_reason": "",
+      "config": {
+        "target_updates": 200,
+        "max_attempts": 650,
+        "group_size": 6,
+        "lr": 3.5e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "beta_kl": 0.04,
+        "beta_anchor": 0.1,
+        "entropy_normalize_anchor": true,
+        "reference_entropy": 3.8,
+        "n_anchors_per_step": 2,
+        "anchor_topk": 64,
+        "max_grad_norm": 1.0,
+        "eval_every_updates": 40,
+        "max_heldout_kl": 0.03,
+        "seed": 20261222,
+        "p_math_l35": 0.6,
+        "p_mbpp": 0.3,
+        "p_overwrite": 0.0,
+        "p_gsm8k": 0.1
+      }
+    }
+  },
+  "safetensors_sha256": {
+    "model.safetensors": "d96c61879f42a1c770d09a45c4cdf8f6098b670fe2b39b3b1f48b9f498655c36"
+  }
+}

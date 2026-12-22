@@ -61,7 +61,11 @@ python -m path_a.rlvr.expanded_pools
 - `results/` — immutable JSON logs (never overwritten)
 - `tests/` — unit & parity test suite
 
-## Published Releases
-- Paper #5: Zenodo DOI `10.5281/zenodo.25499050`
-- Paper #6: Zenodo DOI `10.5281/zenodo.25502870`
+## Published Releases & Exports
+- **Paper #7 (`axyndra-path-a v1.0.0`):** Zenodo DOI [`10.5281/zenodo.25538007`](https://zenodo.org/record/25538007) + GitHub `Axyndra-Research/axyndra-papers` `v2026.12`
+- **Standalone Merged+Unwrapped BF16 Exports (`PA-E006E`, `0` remaining wrappers, Spark-verified reload smoke tests):**
+  - `Axyndra-4B-v1` (`252/252` layers, `8.04 GB`, `model.safetensors` SHA-256 `fb57ed7e1d89...`, [`results/PA-E006E-EXPORT-4B-V1.json`](results/PA-E006E-EXPORT-4B-V1.json))
+  - `Axyndra-14B-v1` (`280/280` layers, `29.54 GB`, `model.safetensors` SHA-256 `d96c61879f42...`, [`results/PA-E006E-EXPORT-14B-V1.json`](results/PA-E006E-EXPORT-14B-V1.json))
+- Paper #5: Zenodo DOI [`10.5281/zenodo.25499050`](https://zenodo.org/record/25499050)
+- Paper #6: Zenodo DOI [`10.5281/zenodo.25502870`](https://zenodo.org/record/25502870)
 - `axyndra-opt v0.4.0`: PyPI `0.4.0` / GitHub `v0.4.0`

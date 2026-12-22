@@ -355,6 +355,12 @@ Sealed split: `c:\Users\chris\Desktop\Archives\axyndra-qgenesis\configs\q14\eval
   - **`WT2 PPL`:** `16.0618` → **`16.0504`** (better than base!)
   - **`Held-out Chat Retention`:** **`NLL=2.87291`** (better than base `2.8771`!), **`mean_kl=0.000624` (`24.0×` below `0.015` gate!)**, `max_kl=0.001146`. **ZERO regressions across all 5 suites + 2 retention metrics!**
 
+### `PA-E006E` — Standalone Merged+Unwrapped BF16 Exports & `v1.0.0` Release (2026-12-22)
+- **`Axyndra-4B-v1` (`results/PA-E006E-EXPORT-4B-V1.json`, Spark CPU merge + RTX 3090 smoke test):** `252/252` merged & unwrapped (`remaining_wrappers=0`), `36.48s`, `8,044,982,080` bytes (`model.safetensors` SHA-256 `fb57ed7e1d89ad725194d55a73951f3525f26842873ed603450c64ab076ada15`), source ckpt SHA-256 `594df1a0d27bb09c9ed2462b6248337e754661a58e5a40a7e719341b6e77d869`. Plain `AutoModelForCausalLM.from_pretrained` greedy smoke test (`"Question: What is 17 * 24? Answer:"`) -> `" 408..."` (**PASS**).
+- **`Axyndra-14B-v1` (`results/PA-E006E-EXPORT-14B-V1.json`, Spark CPU merge + GB10 smoke test):** `280/280` merged & unwrapped (`remaining_wrappers=0`), `80.51s`, `29,536,666,272` bytes (`model.safetensors` SHA-256 `d96c61879f42a1c770d09a45c4cdf8f6098b670fe2b39b3b1f48b9f498655c36`), source ckpt SHA-256 `57248169335f5b031d427d64215dea5335ed0d5f69d7a63ded6341da7cda8f33`. Plain `AutoModelForCausalLM.from_pretrained` greedy smoke test (`"Question: What is 17 * 24? Answer:"`) -> `" 408. What is 17 * 25? Answer: 425..."` (**PASS**).
+- **Paper #7 Published Live:** Zenodo DOI **`10.5281/zenodo.25538007`** (`https://zenodo.org/record/25538007`), `results/paper7_zenodo.json`, uploaded to `Axyndra-Research/axyndra-papers` `v2026.12` (`Axyndra_Paper7_PathA_Consumer_Frontier_Reliability.pdf`, `paper7-arxiv-submission.tar.gz`).
+- **Release:** `Axyndra-Research/axyndra-path-a` `v1.0.0` (all `23/23` unit tests PASS on RTX 4090).
+
 ### `PA-E006-SCALE-4B-5070` — `PA-E006-V1-4B` RLVR Scaling Curve Evaluation (`upd 100, 200, 300`, DesktopBig RTX 5070) — Preregistered (2026-12-22)
 - **Hypothesis:** Evaluating saved `PA-E006-V1-4B` checkpoints (`lora_upd100.pt`, `lora_upd200.pt`, `lora_upd300.pt`) in parallel on the newly onboarded DesktopBig `RTX 5070` (`12 GiB` Blackwell) maps the exact dev scaling curve (`0 → 80 → 100 → 200 → 300` updates; `upd 400` added once local 4090 finishes) across `GSM8K(50)`, `MATH-500 dev L3–L5(30)`, `MBPP(25)`, `HumanEval(35)`, `Overwrite(56)`, `WT2 PPL`, and held-out chat KL.
 - **Controls:** Frozen `PA-E000C/C2` baseline & live `lora_disabled` reference logits.
