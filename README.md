@@ -69,3 +69,11 @@ python -m path_a.rlvr.expanded_pools
 - Paper #5: Zenodo DOI [`10.5281/zenodo.25499050`](https://zenodo.org/record/25499050)
 - Paper #6: Zenodo DOI [`10.5281/zenodo.25502870`](https://zenodo.org/record/25502870)
 - `axyndra-opt v0.4.0`: PyPI `0.4.0` / GitHub `v0.4.0`
+
+## Prior Art & Acknowledgments
+
+This work builds directly on and credits the following foundational research:
+
+- **Low-Rank Adaptation (LoRA):** Edward J. Hu et al. (2021), *"LoRA: Low-Rank Adaptation of Large Language Models"*, [`arXiv:2106.09685`](https://arxiv.org/abs/2106.09685).
+- **Verifiable RL Post-Training (GRPO / DAPO):** DeepSeek-AI / Zhihong Shao et al. (2024), *"DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (GRPO)"*, [`arXiv:2402.03300`](https://arxiv.org/abs/2402.03300); ByteDance Seed & Tsinghua AIR / Qiying Yu et al. (2025), *"DAPO: An Open-Source LLM Reinforcement Learning System at Scale"*, [`arXiv:2503.14476`](https://arxiv.org/abs/2503.14476).
+- **Weight-Space Merging & Task Arithmetic:** Mitchell Wortsman et al. (2022), *"Robust Fine-Tuning of Zero-Shot Models (WiSE-FT)"*, [`arXiv:2109.01903`](https://arxiv.org/abs/2109.01903); Gabriel Ilharco et al. (2022), *"Editing Models with Task Arithmetic"*, [`arXiv:2212.04089`](https://arxiv.org/abs/2212.04089).
